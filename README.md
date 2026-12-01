@@ -1,4 +1,21 @@
-# Relisys order app
+# Relisys apps
+
+**Sales Support app (for Relisys staff): https://varshith79.github.io/Relisys-Sales/docs/**
+Open it on a phone, pick a SAP user, and scan box labels to make DCs and invoices. Tabs at the bottom:
+
+| Tab | What it does |
+|---|---|
+| Orders | Open Sales Orders. Scan boxes, then make a **DC** or an **invoice** straight from the order |
+| DCs | Open DCs. Check the boxes by scanning, set prices, make the invoice |
+| New invoice | Direct invoice: pick any customer, scan any in-stock box, set prices |
+| Today | DCs and invoices made in the app (waiting for SAP) |
+| Report | DCs and invoices from SAP for the last 7 days and November; tap a total to see the documents |
+
+Every DC and invoice has Ship to (the customer's SAP addresses), Customer reference no. and Remarks. Invoice prices start from the customer's last invoice; tax is CGST + SGST when the ship-to is in Telangana, otherwise IGST. The app reads a snapshot of SAP (RMDL_LIVE); it can't post to SAP yet, so documents are saved in the phone with the exact Service Layer request.
+
+The customer order portal (below) is a separate app for customers.
+
+## Relisys order app (customer portal)
 
 Customer order-placement app for Relisys Medical Devices Limited, connected to SAP Business One (Relisys database only). Customers order products and sizes without prices; Relisys staff process the Sales Order in SAP, and the app shows the status from dates alone (no UDF):
 
@@ -59,7 +76,7 @@ Phone app for the sales support team: scan the DataMatrix on each box against an
 
 1. Run the queries in `sales-support/extract.sql` through the RMDL connector and save the results to `data-snapshot/support/`.
 2. `python3 sales-support/build.py` writes `sales-support/web/index.html` and the GitHub Pages copy `docs/index.html`.
-3. `node tools/supporttest.js` checks the scanning rules and the DC and invoice flow.
+3. `node tools/supporttest.js` checks the scanning rules, the DC, SO-to-invoice and direct-invoice flows, prices, tax and the report.
 
 Testing the scanner on a phone: the camera only works over HTTPS, so turn on GitHub Pages for this repo (Settings → Pages → Deploy from a branch → `main`, folder `/docs`) and open the Pages link on the phone. Pick a SAP user, open a Sales Order, tap Scan and point the camera at a box label. If the live camera doesn't start, use "Take a photo of the label". The Pages site is public and includes customer names, SO and DC numbers and box serials from SAP.
 

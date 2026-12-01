@@ -32,3 +32,28 @@ JOIN ODLN D ON D.DocEntry=T.DocEntry AND T.DocType=15 JOIN NNM1 N ON N.Series=D.
 WHERE D.DocStatus='O' AND D.CANCELED='N' AND N.SeriesName='DCDM26' ORDER BY T.DocEntry, T.DocLine;
 
 -- Item names come from data-snapshot/live/items.txt and SAP users from data-snapshot/live/staff.txt (same extracts as the order app).
+
+-- ===== Added 1 Dec 2026: direct invoices, prices, ship-to, tax =====
+
+-- stockall.txt  same format as serials.txt, but every serial in stock in FGSLG (direct invoices can use any box)
+WITH S AS (SELECT S.ItemCode, S.LotNumber, CONVERT(char(8),S.ExpDate,112) Exp, LEFT(S.DistNumber, LEN(S.DistNumber)-3) Pre, CAST(RIGHT(S.DistNumber,3) AS int) Suf FROM OSRN S JOIN OSRQ Q ON Q.ItemCode=S.ItemCode AND Q.SysNumber=S.SysNumber AND Q.Quantity>0 AND Q.WhsCode='FGSLG' WHERE ISNUMERIC(RIGHT(S.DistNumber,3))=1 AND LEN(S.DistNumber)>3),
+I AS (SELECT *, Suf-ROW_NUMBER() OVER (PARTITION BY ItemCode,LotNumber,Pre ORDER BY Suf) Isl FROM S),
+R AS (SELECT ItemCode, LotNumber, MAX(Exp) Exp, Pre, MIN(Suf) a, MAX(Suf) b FROM I GROUP BY ItemCode,LotNumber,Pre,Isl)
+SELECT ItemCode+'|'+ISNULL(LotNumber,'')+'|'+ISNULL(MAX(Exp),'')+'|'+Pre+'|'+STRING_AGG(CAST(CASE WHEN a=b THEN CAST(a AS varchar) ELSE CAST(a AS varchar)+'-'+CAST(b AS varchar) END AS varchar(max)),';') WITHIN GROUP (ORDER BY a)
+FROM R GROUP BY ItemCode, LotNumber, Pre ORDER BY ItemCode, LotNumber, Pre;
+
+-- customers.txt  CardCode|CardName|default ShipTo|name^address^state^pin~...   (active customers and their SAP ship-to addresses)
+SELECT C.CardCode+'|'+REPLACE(C.CardName,'|',' ')+'|'+ISNULL(C.ShipToDef,'')+'|'+ISNULL((SELECT STRING_AGG(CAST(REPLACE(A.Address,'|',' ')+'^'+REPLACE(REPLACE(REPLACE(LTRIM(RTRIM(CONCAT_WS(', ',NULLIF(LTRIM(RTRIM(CAST(A.Building AS nvarchar(400)))),''),NULLIF(LTRIM(RTRIM(A.Street)),''),NULLIF(LTRIM(RTRIM(A.Block)),''),NULLIF(LTRIM(RTRIM(A.City)),'')))),'|',' '),CHAR(13),' '),CHAR(10),' ')+'^'+ISNULL(A.State,'')+'^'+ISNULL(A.ZipCode,'') AS nvarchar(max)),'~') FROM CRD1 A WHERE A.CardCode=C.CardCode AND A.AdresType='S'),'')
+FROM OCRD C WHERE C.CardType='C' AND C.validFor='Y' AND C.frozenFor='N' ORDER BY C.CardCode;
+
+-- prices.txt  CardCode|last DocNum|last date|item,price,taxcode;...   (each customer's last invoice price per item in 2026)
+WITH P AS (SELECT O.CardCode, L.ItemCode, L.Price, L.TaxCode, O.DocNum, O.DocDate, ROW_NUMBER() OVER (PARTITION BY O.CardCode, L.ItemCode ORDER BY O.DocDate DESC, O.DocEntry DESC) rn FROM OINV O JOIN INV1 L ON L.DocEntry=O.DocEntry WHERE O.CANCELED='N' AND O.DocDate>='20260101' AND L.Price>0)
+SELECT P.CardCode+'|'+CAST(MAX(P.DocNum) AS varchar)+'|'+CONVERT(char(10),MAX(P.DocDate),23)+'|'+STRING_AGG(CAST(P.ItemCode+','+CAST(CAST(P.Price AS decimal(18,2)) AS varchar)+','+ISNULL(P.TaxCode,'') AS varchar(max)),';')
+FROM P WHERE rn=1 GROUP BY P.CardCode ORDER BY P.CardCode;
+
+-- dcextra.txt  DCDocEntry|ShipToCode|NumAtCard   (ship-to and customer reference on open DCs)
+SELECT CAST(D.DocEntry AS varchar)+'|'+ISNULL(REPLACE(D.ShipToCode,'|',' '),'')+'|'+ISNULL(REPLACE(D.NumAtCard,'|',' '),'')
+FROM ODLN D JOIN NNM1 N ON N.Series=D.Series WHERE D.DocStatus='O' AND D.CANCELED='N' AND N.SeriesName='DCDM26' ORDER BY D.DocEntry;
+
+-- Tax: Relisys is registered in Telangana (TS). Ship-to in TS uses CSGST@<rate>, any other state IGST@<rate>.
+-- sales-support/report.json holds the November DC and invoice numbers shown on the Report tab.

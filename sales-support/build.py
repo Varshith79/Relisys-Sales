@@ -45,8 +45,44 @@ for e, ln, sn, lot in rows(os.path.join(sup, 'dcserials.txt'), 4):
     if int(e) in by_e:
         by_e[int(e)]['sn'].append([int(ln), sn, lot])
 
+# DC ship-to and customer reference (dcextra.txt: DocEntry|ShipToCode|NumAtCard)
+for e, ship, ref in rows(os.path.join(sup, 'dcextra.txt'), 3):
+    if int(e) in by_e:
+        by_e[int(e)]['ship'] = ship
+        by_e[int(e)]['ref'] = ref
+
 # Stock: [item, lot, exp, prefix, ranges] kept compact; the app expands it.
-stock = [[f[0], f[1], f[2], f[3], f[4]] for f in rows(os.path.join(sup, 'serials.txt'), 5)]
+# stockall.txt is every serial in stock in FGSLG (needed for direct invoices); serials.txt only covers items on open orders.
+_sf = 'stockall.txt' if os.path.exists(os.path.join(sup, 'stockall.txt')) else 'serials.txt'
+stock = [[f[0], f[1], f[2], f[3], f[4]] for f in rows(os.path.join(sup, _sf), 5)]
+
+# Customers with their SAP ship-to addresses: [code, name, default ship-to, [[name, address, state, pin], ...]]
+custs = []
+for f in rows(os.path.join(sup, 'customers.txt'), 4):
+    addrs = [a.split('^') + [''] * 3 for a in f[3].split('~') if a]
+    custs.append([f[0], f[1], f[2], [[x[0], x[1], x[2], x[3]] for x in addrs]])
+
+# Prices from each customer's last A/R invoices in 2026 (prices.txt: CardCode|last DocNum|last date|item,price,tax;...).
+# Kept per product family (item code without the size) with exceptions per item, so the page stays small.
+import collections
+def fam(i):
+    return i.rsplit('-', 1)[0]
+prices, fam_all = {}, collections.defaultdict(collections.Counter)
+for f in rows(os.path.join(sup, 'prices.txt'), 4):
+    by_fam, taxes, its = collections.defaultdict(collections.Counter), collections.Counter(), {}
+    for x in f[3].split(';'):
+        p = x.split(',')
+        if len(p) < 3:
+            continue
+        pr = float(p[1]); pr = int(pr) if pr == int(pr) else pr
+        its[p[0]] = pr; by_fam[fam(p[0])][pr] += 1; taxes[p[2]] += 1; fam_all[fam(p[0])][pr] += 1
+    fp = {k: v.most_common(1)[0][0] for k, v in by_fam.items()}
+    ex = {k: v for k, v in its.items() if fp.get(fam(k)) != v}
+    prices[f[0]] = {'last': [f[1], f[2]], 'tax': taxes.most_common(1)[0][0] if taxes else '', 'fam': fp, 'it': ex}
+fam_price = {k: v.most_common(1)[0][0] for k, v in fam_all.items()}
+
+# Report numbers from SAP (RMDL_LIVE, checked 1 Dec 2026): DCDM26 DCs and ARID26 invoices, not cancelled.
+report = json.load(open(os.path.join(H, 'report.json'), encoding='utf-8')) if os.path.exists(os.path.join(H, 'report.json')) else None
 boxes = 0
 for s in stock:
     for r in s[4].split(';'):
@@ -72,6 +108,10 @@ data = {
     # GTINs seen on real labels. SAP has no GTIN field, so the app learns new ones as boxes are scanned.
     'gtin': {'08907362073371': 'FGPOD-BPN-27515'},
     'items': items, 'orders': orders, 'dcs': dcs, 'stock': stock, 'staff': staff,
+    'homeState': 'TS',  # Relisys is registered in Telangana: ship-to in TS gets CGST + SGST, any other state IGST
+    'custs': custs, 'prices': prices, 'famPrice': fam_price, 'report': report,
+    # Customers invoiced directly (no SO or DC) since Sep 2026, shown first under New invoice
+    'directFirst': ['CD1374', 'CD10177', 'CD10061', 'CD10214', 'CD1190', 'CD10252'],
 }
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 web = os.path.join(H, 'web')

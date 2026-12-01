@@ -23,7 +23,7 @@ const expect = (raw, ok, word) => { const r = handle(raw); must(r.ok === ok && (
 
 show('login');
 inputs.upick = { value: 'manager' }; click({ act: 'upick' }); show('home');
-must(/Make DC/.test(appEl.innerHTML) && /open orders/.test(text()), 'home lists open orders');
+must(/open orders/.test(text()) && /New invoice/.test(text()) && /Report/.test(text()) && /Today/.test(text()), 'home lists open orders, with the bottom tabs');
 
 // GS1 parsing
 let p = parseCode('010890736207337117280514105023173047\x1d21275150230525038');
@@ -96,17 +96,57 @@ click({ dc: 'L' + dcDoc.k }); show('DC for invoice');
 let r = handle(usedSn); must(r.ok, 'box on the DC checks off');
 expect(usedSn, false, 'Already checked');
 expect('999999999999999', false, 'Not on this DC');
+click({ act: 'invrev' }); show('invoice review');
+must(/Prices/.test(text()) && /Ship to/.test(text()) && /Invoice total/.test(text()), 'invoice review shows prices, ship-to and totals');
 click({ act: 'postinv' }); click({ act: 'confirminv' }); show('invoice made');
 const inv = invPayload(S.posted[S.posted.length - 1]);
-must(inv.Series === 452 && inv.DocumentLines.every(l => l.BaseType === 15), 'invoice request copies from the DC');
+must(inv.Series === 452 && inv.DocumentLines.every(l => l.BaseType === 15 && l.Price > 0 && /GST@/.test(l.TaxCode)), 'invoice request copies from the DC, with prices and tax code');
 
 // Invoice an open SAP DC: scan a box from the home screen to find it
 click({ act: 'home' }); click({ tab: 'inv' });
 const sdc = D.dcs.find(d => d.sn.length > 1);
 handle(sdc.sn[0][1]); must(S.screen === 'dc' && S.dk === 'S' + sdc.e, 'scanning a box on the Invoice tab opens its SAP DC ' + sdc.n);
 show('SAP DC');
-const inv2 = (click({ act: 'postinv' }), click({ act: 'confirminv' }), invPayload(S.posted[S.posted.length - 1]));
+const inv2 = (click({ act: 'invrev' }), click({ act: 'postinv' }), click({ act: 'confirminv' }), invPayload(S.posted[S.posted.length - 1]));
 must(inv2.DocumentLines.every(l => l.BaseEntry === sdc.e), 'invoice for SAP DC uses its DocEntry');
-click({ act: 'home' }); show('made here');
-must(/Made here \(3\)/.test(text()), 'three documents listed under Made here');
+click({ act: 'home' }); show('today');
+must(S.tab === 'done' && (text().match(/Waiting for SAP/g) || []).length === 3, 'three documents listed under Today');
+
+// SO straight to invoice (no DC)
+click({ tab: 'so' });
+const o4 = D.orders.find(x => x.e !== o.e && demoBox(x));
+click({ order: o4.e }); click({ act: 'demobox' }); click({ act: 'demobox' });
+click({ act: 'review' }); click({ make: 'inv' }); show('SO to invoice');
+must(/Invoice total/.test(text()) && /Customer reference/.test(text()), 'SO review can make an invoice with prices');
+click({ act: 'postdc' }); click({ act: 'confirmdc' });
+const soInv = S.posted[S.posted.length - 1], ip = invPayload(soInv);
+must(soInv.type === 'inv' && ip.DocumentLines.every(l => l.BaseType === 17 && l.BaseEntry === o4.e && l.SerialNumbers.length === l.Quantity && l.Price >= 0), 'SO → invoice request copies from the SO with serial numbers');
+must(orderOpen(o4) < o4.lines.reduce((a, l) => a + l[3], 0), 'invoiced boxes come off the open order');
+
+// Direct invoice: pick a customer, scan boxes, remove one, set prices
+click({ act: 'home' }); click({ tab: 'new' }); show('new invoice');
+must(/INVOICED DIRECTLY BEFORE/.test(text()) && /Ramdas/.test(text()), 'New invoice lists customers invoiced directly');
+click({ cust: 'CD1374' }); click({ act: 'demodir' }); click({ act: 'demodir' }); click({ act: 'demodir' }); show('direct');
+must(dirOf('CD1374').length === 3, 'three in-stock boxes scanned for a direct invoice');
+const gone = dirOf('CD1374')[2].sn; click({ unbox: gone }); must(dirOf('CD1374').length === 2, 'tap × removes a box from the direct invoice');
+expect(dirOf('CD1374')[0].sn, false, 'Already scanned');
+click({ act: 'dirrev' }); show('direct review');
+must(/Ship to/.test(text()) && /IGST/.test(text()), 'direct invoice review: Ramdas ships out of state, so IGST');
+// a customer with a Telangana ship-to gets CGST + SGST
+const tsCust = D.custs.find(c => c[3].some(a => a[2] === 'TS') && c[3].some(a => a[2] !== 'TS'));
+must(taxFor(tsCust[0], 'TS').intra && taxFor(tsCust[0], 'TS').code.indexOf('CSGST') === 0 && !taxFor(tsCust[0], 'KA').intra, 'Telangana ship-to switches to CGST + SGST');
+S.det['dir:CD1374'].ref = 'PO-TEST-1'; S.det['dir:CD1374'].rem = 'Urgent';
+click({ act: 'postdir' }); click({ act: 'confirmdir' }); show('direct made');
+const dp = invPayload(S.posted[S.posted.length - 1]);
+must(dp.NumAtCard === 'PO-TEST-1' && /Urgent/.test(dp.Comments) && dp.DocumentLines.every(l => !l.BaseType && l.SerialNumbers.length === l.Quantity && l.Price > 0) && dp.ShipToCode, 'direct invoice request has serials, prices, reference and remarks');
+const dsn = S.posted[S.posted.length - 1].lines[0].sn[0].sn;
+click({ act: 'home' }); click({ tab: 'so' });
+must(/invoice SS-/.test(whereIs(dsn) || ''), 'a box on a direct invoice can’t be used again');
+
+// Report
+click({ tab: 'rep' }); show('report');
+must(/Invoice value/.test(text()) && /Top customers/.test(text()) && /By person/.test(text()), 'report shows totals, customers and people');
+click({ rl: 'inv' }); must(/KIMS Hospitals/.test(text()), 'tapping Invoices lists the invoices');
+click({ rl: 'dc' }); must(/To invoice/.test(text()), 'DC list shows status');
+click({ rp: 'month' }); must(/November/.test(text()), 'November period');
 console.log('\nAll checks passed.');
