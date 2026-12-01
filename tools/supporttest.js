@@ -130,6 +130,19 @@ click({ cust: 'CD1374' }); click({ act: 'demodir' }); click({ act: 'demodir' });
 must(dirOf('CD1374').length === 3, 'three in-stock boxes scanned for a direct invoice');
 const gone = dirOf('CD1374')[2].sn; click({ unbox: gone }); must(dirOf('CD1374').length === 2, 'tap × removes a box from the direct invoice');
 expect(dirOf('CD1374')[0].sn, false, 'Already scanned');
+// search by item name, then pick serial numbers
+const someItem = Object.keys(itemStock()).find(i => freeBoxes('CD1374', i).length > 2 && /Release R/.test(iname(i)));
+S.dq = iname(someItem); render(); show('item search');
+must(itemHits('CD1374', S.dq).some(x => x.i === someItem), 'searching an item name lists it with its stock');
+click({ pickitem: someItem }); must(S.sheet && S.sheet.k === 'serials', 'tapping an item with several boxes opens the serial picker');
+const fb = freeBoxes('CD1374', someItem);
+click({ picksn: fb[0].sn }); click({ picksn: fb[1].sn });
+must(freeBoxes('CD1374', someItem).every(b => b.sn !== fb[0].sn && b.sn !== fb[1].sn), 'picked serials are not listed again as free');
+must(dirOf('CD1374').filter(b => b.i === someItem).length === 2, 'two serial numbers picked from the list');
+click({ picksn: fb[1].sn }); must(dirOf('CD1374').filter(b => b.i === someItem).length === 1, 'tapping a picked serial removes it');
+click({ act: 'closesheet' });
+S.dq = someItem; dirSearch(); must(S.sheet && S.sheet.i === someItem, 'typing an item code opens its serial picker'); click({ act: 'closesheet' });
+S.dq = fb[2].sn; dirSearch(); must(dirOf('CD1374').some(b => b.sn === fb[2].sn), 'typing a serial number adds that box');
 click({ act: 'dirrev' }); show('direct review');
 must(/Ship to/.test(text()) && /IGST/.test(text()), 'direct invoice review: Ramdas ships out of state, so IGST');
 // a customer with a Telangana ship-to gets CGST + SGST
@@ -143,10 +156,14 @@ const dsn = S.posted[S.posted.length - 1].lines[0].sn[0].sn;
 click({ act: 'home' }); click({ tab: 'so' });
 must(/invoice SS-/.test(whereIs(dsn) || ''), 'a box on a direct invoice can’t be used again');
 
-// Report
+// Report: From–To dates
 click({ tab: 'rep' }); show('report');
 must(/Invoice value/.test(text()) && /Top customers/.test(text()) && /By person/.test(text()), 'report shows totals, customers and people');
-click({ rl: 'inv' }); must(/KIMS Hospitals/.test(text()), 'tapping Invoices lists the invoices');
+must(/20 See invoices/.test(text()), 'default range is the last 7 days (24–30 Nov): 20 invoices');
+click({ rpre: 'm' }); must(repRange().fr === '2026-11-01' && /Invoices 257/.test(text()) && /₹9.09 Cr/.test(text()), 'This month: 257 invoices, ₹9.09 Cr (matches SAP)');
+L.change({ target: { id: 'rf', value: '2026-10-01', dataset: {} } }); L.change({ target: { id: 'rt', value: '2026-10-31', dataset: {} } });
+must(repRange().fr === '2026-10-01' && repRange().to === '2026-10-31' && /Invoice value by week/.test(text()), 'custom From–To dates, shown by week');
+click({ rpre: 'all' }); must(/Invoice value by month/.test(text()), 'longer ranges show by month');
+click({ rpre: '7d' }); click({ rl: 'inv' }); must(/KIMS Hospitals/.test(text()), 'tapping Invoices lists the invoices in the range');
 click({ rl: 'dc' }); must(/To invoice/.test(text()), 'DC list shows status');
-click({ rp: 'month' }); must(/November/.test(text()), 'November period');
 console.log('\nAll checks passed.');
