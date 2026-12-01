@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Support: scanner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#E5E7EB}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B0F17; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, #3A3F48 0%, #1C2028 55%, #0B0F17 100%)"></div>
+
+  <header style="position: relative; display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px; flex-shrink: 0">
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+      <span style="font-size: 14px; font-weight: 700">SO 271000807 · Cares Worth Medicals</span>
+      <span style="font-size: 12px; color: #D1D5DB">{{count}}</span>
+    </span>
+    <button aria-label="Torch" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: rgba(255,255,255,.18); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Light</button>
+    <a href="SSOrder.dc.html" style="height: 44px; padding: 0 16px; border-radius: 10px; background: #FFFFFF; color: #111827; font-size: 14px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Done</a>
+  </header>
+
+  <div style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center">
+    <button onClick="{{next}}" aria-label="Show the next scan result" style="{{frameStyle}}">
+      <div aria-hidden="true" style="width: 132px; height: 132px; background: #F3F4F6; padding: 8px; box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); transform: rotate(-4deg); box-shadow: 0 6px 20px rgba(0,0,0,.4)">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="144">
+          <span style="{{c}}"></span>
+        </sc-for>
+      </div>
+    </button>
+  </div>
+
+  <div style="position: relative; padding: 0 14px 24px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+    <a href="SSScan.dc.html" style="height: 48px; border-radius: 12px; background: rgba(255,255,255,.14); color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+      Take a photo of the label instead</a>
+    <div role="status" aria-live="polite" style="{{cardStyle}}">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <sc-if value="{{isOk}}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </sc-if>
+        <sc-if value="{{isBad}}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+        </sc-if>
+        <span style="font-size: 16px; font-weight: 700">{{title}}</span>
+      </span>
+      <span style="font-size: 14px; line-height: 1.45">{{detail}}</span>
+      <span style="font-size: 12px; opacity: .85">{{hint}}</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"enum","options":["waiting","ok","notInStock","notOnOrder","enough","lot","expiry","used"],"default":"ok"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Every check runs against live SAP (RMDL_LIVE). Copy matches the Sales Support app.
+    const R = {
+      waiting: ['', 'Point at the 2D code on the box', 'Hold steady about 10 cm away. The label’s Data Matrix holds GTIN, expiry, lot and serial number.', ''],
+      ok: ['ok', 'Pearl NC 2.75 × 10 mm', 'Box 275100231225010 · lot 5023168113 · 2 of 5 for this size', 'Keep scanning. Each box beeps once when it is added.'],
+      notInStock: ['bad', 'Not in stock in SAP', 'Box 275150230525038 (lot 5023173047) isn’t in stock in warehouse FGSLG. It may already be shipped, or still be in QC or packing.', 'Set this box aside.'],
+      notOnOrder: ['bad', 'Not on this order', 'Premier+ 3.00 × 18 mm (FGSRS-PRP-30018) isn’t on SO 271000807.', 'Put it back on the shelf.'],
+      enough: ['bad', 'Enough of this size', 'All 2 of Pearl NC 2.50 × 10 mm for this order are already scanned.', 'Put it back on the shelf.'],
+      lot: ['bad', 'Lot doesn’t match SAP', 'Label lot 5023135077, but SAP has lot 6023135116 for box 250100231026013.', 'Set this box aside and check it.'],
+      expiry: ['bad', 'Expiry too short', 'Box 27510231223007 expires today, 30 Nov 2026.', 'Don’t ship it. Move it to Near Expiry stock.'],
+      used: ['bad', 'Box already used', 'Box 200080231026003 is already on DC 271002580 in SAP.', 'It has already gone to Radiant Enterprise.']
+    };
+    const order = Object.keys(R);
+    const key = (this.state && this.state.key) || this.props.result || 'ok';
+    const r = R[key] || R.ok;
+    const tone = r[0];
+    const bg = tone === 'ok' ? '#166534' : tone === 'bad' ? '#991B1B' : 'rgba(17,24,39,.92)';
+    const border = tone === 'ok' ? '#22C55E' : tone === 'bad' ? '#EF4444' : 'rgba(255,255,255,.9)';
+    // A Data Matrix look-alike: solid L finder on left and bottom, dashed timing on top and right.
+    const cells = [];
+    let seed = 7;
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) {
+      seed = (seed * 9301 + 49297) % 233280;
+      let on = seed / 233280 > 0.5;
+      if (x === 0 || y === 11) on = true;
+      else if (y === 0) on = x % 2 === 0;
+      else if (x === 11) on = y % 2 === 1;
+      cells.push('background: ' + (on ? '#111827' : 'transparent'));
+    }
+    return {
+      cells, title: r[1], detail: r[2], hint: r[3],
+      isOk: tone === 'ok', isBad: tone === 'bad',
+      count: (key === 'ok' ? 5 : 4) + ' boxes scanned on this order',
+      next: () => this.setState({ key: order[(order.indexOf(key) + 1) % order.length] }),
+      frameStyle: 'width: 260px; height: 260px; border-radius: 20px; border: 3px solid ' + border + '; background: transparent; box-shadow: 0 0 0 2000px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0',
+      cardStyle: 'border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: ' + bg + '; color: #FFFFFF'
+    };
+  }
+}
+</script>
+</body>
+</html>

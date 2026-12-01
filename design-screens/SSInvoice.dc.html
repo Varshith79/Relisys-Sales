@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Support: review invoice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="background: #FFFFFF; height: 64px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; flex-shrink: 0">
+    <a href="SSDc.dc.html" aria-label="Back to the DC" style="width: 44px; height: 44px; border-radius: 12px; color: #111827; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <div style="display: flex; flex-direction: column; min-width: 0">
+      <span style="font-size: 16px; font-weight: 700">Review invoice</span>
+      <span style="font-size: 12px; color: #4B5563">DC 271002752 · Radiant Enterprise</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{unchecked}}" hint-placeholder-val="{{ true }}">
+      <a href="SSDc.dc.html" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #FEF3C7; color: #92400E; font-size: 13px; line-height: 1.45; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+        <span><b>23 of 33 boxes not checked.</b> You can still invoice, but scan them first if they haven’t left yet.</span>
+      </a>
+    </sc-if>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #4B5563; line-height: 1.45">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+      <span>Prices are filled in from Radiant Enterprise’s last invoice, <b style="color: #111827">271002647 on 20 Nov 2026</b>. The DC has no prices. Change any price before you make the invoice.</span>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <label for="inv-ship" style="font-size: 13px; font-weight: 600">Ship to</label>
+        <select id="inv-ship" value="{{shipKey}}" onChange="{{setShip}}" style="height: 46px; border: 1px solid #D1D5DB; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 15px; background: #FFFFFF">
+          <sc-for list="{{shipOpts}}" as="o" hint-placeholder-count="2">
+            <option value="{{o.key}}">{{o.label}}</option>
+          </sc-for>
+        </select>
+        <span style="font-size: 12px; color: #374151; line-height: 1.45">{{shipAddr}}</span>
+        <span style="font-size: 12px; color: #4B5563; line-height: 1.45">{{shipHelp}}</span>
+        <label for="inv-ref" style="font-size: 13px; font-weight: 600; margin-top: 6px">Customer reference no.</label>
+        <input id="inv-ref" value="{{ref}}" onChange="{{setRef}}" placeholder="e.g. customer PO number" style="{{refStyle}}">
+        <span style="font-size: 12px; color: #4B5563; line-height: 1.45">{{refHelp}}</span>
+        <label for="inv-rem" style="font-size: 13px; font-weight: 600; margin-top: 6px">Remarks</label>
+        <textarea id="inv-rem" rows="3" value="{{remarks}}" onChange="{{setRemarks}}" placeholder="Optional, e.g. deliver before 10 am" style="border: 1px solid #D1D5DB; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; background: #FFFFFF; resize: vertical"></textarea>
+        <span style="font-size: 12px; color: #4B5563; line-height: 1.45">Saved in SAP as the document’s remarks.</span>
+      </section>
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+      <div style="display: flex; justify-content: space-between; padding: 10px 14px; font-size: 11px; font-weight: 600; color: #4B5563; letter-spacing: .02em; border-bottom: 1px solid #F1F2F4">
+        <span>SIZE · BOXES</span><span>PRICE PER BOX (₹)</span>
+      </div>
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+        <div style="padding: 10px 14px; border-top: 1px solid #F1F2F4; display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 600">{{l.name}}</span>
+            <span style="font-size: 12px; color: #4B5563; font-variant-numeric: tabular-nums">{{l.qty}} × ₹{{l.priceText}} = ₹{{l.amount}}</span>
+            <sc-if value="{{l.changed}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 11px; font-weight: 600; color: #92400E">Last invoiced at ₹5,238</span>
+            </sc-if>
+          </span>
+          <label for="{{l.id}}" style="position: absolute; left: -9999px">Price per box, {{l.name}}</label>
+          <input id="{{l.id}}" inputmode="decimal" value="{{l.price}}" onChange="{{l.set}}" style="{{l.inputStyle}}">
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-variant-numeric: tabular-nums">
+      <div style="display: flex; justify-content: space-between"><span style="color: #4B5563">Taxable value · 33 boxes</span><span style="font-weight: 600">₹{{taxable}}</span></div>
+      <sc-for list="{{taxRows}}" as="t" hint-placeholder-count="1">
+        <div style="display: flex; justify-content: space-between"><span style="color: #4B5563">{{t.label}}</span><span style="font-weight: 600">₹{{t.amt}}</span></div>
+      </sc-for>
+      <span style="font-size: 12px; color: #4B5563; line-height: 1.45">{{taxNote}}</span>
+      <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #E5E7EB; font-size: 16px"><span style="font-weight: 700">Invoice total</span><span style="font-weight: 700">₹{{total}}</span></div>
+      <span style="font-size: 12px; color: #4B5563">Series ARID26, dated 30 Nov 2026.</span>
+    </section>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 12px 16px 20px; display: flex; gap: 10px; flex-shrink: 0">
+    <a href="SSDc.dc.html" style="flex: 1; height: 50px; border-radius: 14px; border: 1px solid #0F4C9A; color: #0F4C9A; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Back to DC</a>
+    <button onClick="{{ask}}" style="flex: 1; height: 50px; border-radius: 14px; border: 0; background: #0F4C9A; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Make invoice</button>
+  </footer>
+
+  <sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 5">
+      <div role="dialog" aria-label="Make invoice" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+        <span style="width: 40px; height: 4px; border-radius: 2px; background: #D1D5DB; align-self: center"></span>
+        <span style="font-size: 18px; font-weight: 700">Make invoice for ₹{{total}}?</span>
+        <span style="font-size: 14px; color: #4B5563; line-height: 1.5">A/R invoice ARID26 for Radiant Enterprise, copied from DC 271002752: 11 lines, 33 boxes. SAP copies the serial numbers from the DC and closes it.</span>
+        <sc-if value="{{anyChanged}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; font-weight: 600; color: #92400E; background: #FEF3C7; border-radius: 10px; padding: 10px 12px">{{changedText}}</span>
+        </sc-if>
+        <a href="SSInvMade.dc.html" style="height: 52px; border-radius: 14px; background: #0F4C9A; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Make invoice in SAP</a>
+        <button onClick="{{cancel}}" style="height: 52px; border-radius: 14px; border: 1px solid #0F4C9A; background: #FFFFFF; color: #0F4C9A; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Cancel</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showUnchecked":{"editor":"boolean","default":true},"soHasRef":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { prices: {}, sheet: false, ref: null };
+  }
+  gst(label, tax, inr) {
+    // Relisys is registered in Telangana (TS). SAP: ship-to in TS -> CGST + SGST, any other state -> IGST.
+    const NAMES = { TS: 'Telangana', WB: 'West Bengal', KA: 'Karnataka', MH: 'Maharashtra', DL: 'Delhi', UP: 'Uttar Pradesh', HR: 'Haryana', GJ: 'Gujarat', TN: 'Tamil Nadu', KL: 'Kerala', AP: 'Andhra Pradesh', MP: 'Madhya Pradesh', RJ: 'Rajasthan', PB: 'Punjab', BR: 'Bihar' };
+    const st = (label.match(/, ([A-Z]{2})$/) || [])[1] || '';
+    const name = NAMES[st] || st;
+    if (st === 'TS') {
+      const half = Math.round(tax * 50) / 100;
+      return { taxRows: [{ label: 'CGST 2.5%', amt: inr(half) }, { label: 'SGST 2.5%', amt: inr(Math.round((tax - half) * 100) / 100) }],
+        taxNote: 'CGST + SGST because the ship-to address is in Telangana, the same state as Relisys.' };
+    }
+    return { taxRows: [{ label: 'IGST 5%', amt: inr(tax) }],
+      taxNote: 'IGST because the ship-to address is in ' + name + ', outside Telangana. A Telangana ship-to would switch it to CGST + SGST.' };
+  }
+  renderVals() {
+    // DC 271002752 lines (RMDL_LIVE). Every size was last invoiced to CD10371 at ₹5,238 with IGST@5.
+    const LAST = 5238;
+    const L = [
+      ['FGSRS-RRS-25020', 'Release R 2.50 × 20 mm', 3], ['FGSRS-RRS-27518', 'Release R 2.75 × 18 mm', 1],
+      ['FGSRS-RRS-27524', 'Release R 2.75 × 24 mm', 4], ['FGSRS-RRS-27528', 'Release R 2.75 × 28 mm', 4],
+      ['FGSRS-RRS-27532', 'Release R 2.75 × 32 mm', 3], ['FGSRS-RRS-27536', 'Release R 2.75 × 36 mm', 1],
+      ['FGSRS-RRS-27540', 'Release R 2.75 × 40 mm', 3], ['FGSRS-RRS-30024', 'Release R 3.00 × 24 mm', 4],
+      ['FGSRS-RRS-30028', 'Release R 3.00 × 28 mm', 3], ['FGSRS-RRS-30032', 'Release R 3.00 × 32 mm', 5],
+      ['FGSRS-RRS-35044', 'Release R 3.50 × 44 mm', 2]
+    ];
+    const inr = (n) => n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const P = this.state.prices;
+    let taxable = 0, changed = 0;
+    const lines = L.map((l, i) => {
+      const raw = P[l[0]] != null ? P[l[0]] : String(LAST);
+      const price = parseFloat(String(raw).replace(/,/g, '')) || 0;
+      const isChanged = price !== LAST;
+      if (isChanged) changed++;
+      taxable += price * l[2];
+      return {
+        id: 'inv-p' + i, name: l[1], qty: l[2], price: raw, changed: isChanged,
+        priceText: price.toLocaleString('en-IN'), amount: inr(price * l[2]),
+        set: (e) => this.setState({ prices: Object.assign({}, P, { [l[0]]: e.target.value }) }),
+        inputStyle: 'width: 96px; height: 44px; border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; ' + (isChanged ? 'border: 2px solid #D97706; background: #FFFBEB' : 'border: 1px solid #D1D5DB; background: #FFFFFF')
+      };
+    });
+    const s = this.state;
+    const refFromSo = this.props.soHasRef ?? false;
+    const refVal = s.ref != null ? s.ref : (refFromSo ? '[Customer PO no. from SO]' : '');
+    const refVals = {
+      ref: refVal, setRef: (e) => this.setState({ ref: e.target.value }),
+      refHelp: refFromSo ? 'Filled in from DC 271002752 (copied from SO 271001027). Change it only if the customer gave a different number.' : 'DC 271002752 (copied from SO 271001027) has no customer reference. Type one if the customer gave it; it prints on the document.',
+      refStyle: 'height: 46px; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 15px; ' + (refFromSo && s.ref == null ? 'border: 1px solid #93B4DD; background: #F3F7FC' : 'border: 1px solid #D1D5DB; background: #FFFFFF')
+    };
+
+    const SHIP = [["Radiant Enterprise", "Radiant Enterprise · Bengaluru, KA", "1st Cross Jyothi Layout, Survey No. 58/31/1-B/8, Ground Floor, beside Jyothi Kendriya Vidyalaya, Kanakapura Road, Yalachenahalli, Bengaluru, KA 560078"]];
+    const shipKey = this.state.ship || "Radiant Enterprise";
+    const shipSel = SHIP.find((o) => o[0] === shipKey) || SHIP[0];
+    const shipVals = {
+      shipKey, shipOpts: SHIP.map((o) => ({ key: o[0], label: o[1] })), shipAddr: shipSel[2],
+      setShip: (e) => this.setState({ ship: e.target.value }),
+      shipHelp: shipKey === "Radiant Enterprise" ? "From DC 271002752. This customer has one ship-to address in SAP." : 'Changed from Radiant Enterprise. SAP keeps the new address on this document only.',
+      remarks: this.state.remarks || '', setRemarks: (e) => this.setState({ remarks: e.target.value })
+    };
+    const tax = Math.round(taxable * 5) / 100;
+    return {
+      ...refVals,
+      ...shipVals,
+      ...this.gst(shipSel[1], tax, inr),
+      lines, taxable: inr(taxable), tax: inr(tax), total: inr(taxable + tax),
+      unchecked: this.props.showUnchecked ?? true,
+      anyChanged: changed > 0,
+      changedText: changed + (changed === 1 ? ' size has a price' : ' sizes have prices') + ' different from the last invoice.',
+      sheetOn: this.state.sheet,
+      ask: () => this.setState({ sheet: true }), cancel: () => this.setState({ sheet: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

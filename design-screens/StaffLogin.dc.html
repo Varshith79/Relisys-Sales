@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; padding: 20px 24px 32px">
+  <a href="Login.dc.html" style="align-self: flex-start; height: 44px; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; text-decoration: none; color: #0F4C9A; margin-left: -6px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    Customer sign in</a>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0 28px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: #0F4C9A">Relisys</span>
+      <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #111827; color: #FFFFFF">Staff</span>
+    </div>
+    <span style="font-size: 22px; font-weight: 700">Sign in with SAP</span>
+    <span style="font-size: 15px; color: #4B5563; line-height: 1.5">Use your SAP Business One username and password. Only SAP users with app access can sign in.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #E8F0FB">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
+      <span style="font-size: 14px; color: #0B3A76"><strong>Relisys Medical Devices Limited</strong></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="s-user" style="font-size: 14px; font-weight: 600">SAP username</label>
+      <input id="s-user" autocomplete="username" placeholder="e.g. manager" style="height: 50px; border: 1px solid #D1D5DB; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="s-pass" style="font-size: 14px; font-weight: 600">SAP password</label>
+      <div style="display: flex; gap: 8px">
+        <input id="s-pass" type="{{pwType}}" autocomplete="current-password" placeholder="Password" style="flex: 1; min-width: 0; height: 50px; border: 1px solid #D1D5DB; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px">
+        <button onClick="{{togglePw}}" aria-pressed="{{pwPressed}}" style="height: 50px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0F4C9A; cursor: pointer">{{pwLabel}}</button>
+      </div>
+    </div>
+    <a href="AdminHome.dc.html" style="height: 54px; border-radius: 14px; background: #111827; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Sign in</a>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <div style="display: flex; gap: 10px; align-items: flex-start; background: #F5F6F8; border-radius: 12px; padding: 14px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+    <span style="font-size: 13px; color: #4B5563; line-height: 1.5">SAP checks your password; this app never saves it. Forgot it or locked out? Ask your SAP administrator to reset or unlock it in SAP.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { show: false };
+  }
+  renderVals() {
+    const on = this.state.show;
+    return {
+      pwType: on ? 'text' : 'password',
+      pwLabel: on ? 'Hide' : 'Show',
+      pwPressed: on ? 'true' : 'false',
+      togglePw: () => this.setState({ show: !on })
+    };
+  }
+}
+</script>
+</body>
+</html>

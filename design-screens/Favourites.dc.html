@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frequent items</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <header style="background: #FFFFFF; padding: 16px 20px 14px; border-bottom: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0">
+    <span style="font-size: 20px; font-weight: 700">Frequent items</span>
+    <span style="font-size: 12px; color: #4B5563">Sizes you order often, ready to add in one tap</span>
+    <div role="group" aria-label="Show" style="display: flex; gap: 8px; margin-top: 8px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; color: #4B5563; line-height: 1.45">{{hint}}</span>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <div style="{{r.rowStyle}}">
+        <button onClick="{{r.star}}" aria-label="{{r.starAria}}" aria-pressed="{{r.saved}}" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="{{r.starFill}}" stroke="{{r.starStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+        </button>
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+          <span style="font-size: 15px; font-weight: 600">{{r.name}}</span>
+          <span style="font-size: 11px; color: #4B5563">{{r.code}} · {{r.sub}}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 2px">
+          <button onClick="{{r.dec}}" aria-label="Decrease quantity" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF; font-size: 18px; color: #111827; cursor: pointer">−</button>
+          <span style="width: 28px; text-align: center; font-size: 15px; font-weight: 700">{{r.qty}}</span>
+          <button onClick="{{r.inc}}" aria-label="Increase quantity" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF; font-size: 18px; color: #111827; cursor: pointer">+</button>
+        </div>
+      </div>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="background: #FFFFFF; border: 1px dashed #D1D5DB; border-radius: 14px; padding: 24px 16px; text-align: center; font-size: 14px; color: #4B5563; line-height: 1.5">No saved sizes yet. Tap the star on any size to save it here.</div>
+    </sc-if>
+  </main>
+  <div style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+    <div style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+      <span style="font-size: 12px; color: #4B5563">{{selSizes}} sizes</span>
+      <span style="font-size: 17px; font-weight: 700">{{selUnits}} units</span>
+    </div>
+    <button onClick="{{addAll}}" style="height: 52px; padding: 0 20px; border-radius: 14px; border: 0; background: #0F4C9A; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{addLabel}}</button>
+  </div>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 160px; background: #111827; color: #FFFFFF; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; display: flex; gap: 10px; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.2)">{{toast}}<button onClick="{{hideToast}}" aria-label="Dismiss" style="width: 32px; height: 32px; border: 0; background: transparent; color: #D1D5DB; font-size: 18px; cursor: pointer">×</button></div>
+  </sc-if>
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      Products</a>
+    <a href="Favourites.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0F4C9A; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+      Frequent items</a>
+    <a href="Orders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12h6M9 16h4"></path></svg>
+      My orders</a>
+    <a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+      Account</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'freq', saved: { 'FGSRS-PRP-30036': true, 'FGSRS-PRP-27524': true, 'FGSRS-PRP-30020': true }, qty: {}, toast: '' };
+  }
+  renderVals() {
+    // Ramdas Sales (CD1374): most ordered sizes on SAP Sales Orders, last 12 months (RDR1). Typical qty = units / orders.
+    const F = [
+      ['FGSRS-PRP-30036', 'Premier+ 3.00 × 36 mm', 44, 4],
+      ['FGSRS-PRP-27524', 'Premier+ 2.75 × 24 mm', 43, 4],
+      ['FGSRS-PRP-30028', 'Premier+ 3.00 × 28 mm', 42, 4],
+      ['FGSRS-PRP-30020', 'Premier+ 3.00 × 20 mm', 41, 5],
+      ['FGSRS-PRP-30032', 'Premier+ 3.00 × 32 mm', 41, 5],
+      ['FGSRS-PRP-25024', 'Premier+ 2.50 × 24 mm', 41, 4],
+      ['FGSRS-PRP-27532', 'Premier+ 2.75 × 32 mm', 40, 5],
+      ['FGSRS-PRP-25020', 'Premier+ 2.50 × 20 mm', 40, 4],
+      ['FGSRS-PRP-30024', 'Premier+ 3.00 × 24 mm', 39, 5],
+      ['FGSRS-PRP-27536', 'Premier+ 2.75 × 36 mm', 39, 4]
+    ];
+    const s = this.state;
+    const chip = (on) => 'height: 36px; padding: 0 14px; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #111827; color: #FFFFFF; border: 1px solid #111827' : 'background: #FFFFFF; color: #111827; border: 1px solid #D1D5DB');
+    const list = s.tab === 'freq' ? F : F.filter((f) => s.saved[f[0]]);
+    const q = (c) => s.qty[c] || 0;
+    const set = (c, v) => this.setState({ qty: Object.assign({}, s.qty, { [c]: Math.max(0, v) }) });
+    const rows = list.map((f) => {
+      const n = q(f[0]), sv = !!s.saved[f[0]];
+      return {
+        code: f[0], name: f[1], qty: n, sub: 'in ' + f[2] + ' orders · usually ' + f[3],
+        saved: sv ? 'true' : 'false', starFill: sv ? '#F59E0B' : 'none', starStroke: sv ? '#F59E0B' : '#9CA3AF',
+        starAria: (sv ? 'Remove ' : 'Save ') + f[1] + (sv ? ' from Saved' : ' to Saved'),
+        star: () => this.setState({ saved: Object.assign({}, s.saved, { [f[0]]: !sv }) }),
+        inc: () => set(f[0], n === 0 ? f[3] : n + 1), dec: () => set(f[0], n - 1),
+        rowStyle: 'display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 2px; border-radius: 12px; background: #FFFFFF; border: ' + (n > 0 ? '2px solid #0F4C9A' : '1px solid #E5E7EB')
+      };
+    });
+    const sel = Object.keys(s.qty).filter((c) => s.qty[c] > 0);
+    const units = sel.reduce((a, c) => a + s.qty[c], 0);
+    const T = [['freq', 'Frequently ordered'], ['saved', 'Saved (' + Object.values(s.saved).filter(Boolean).length + ')']];
+    return {
+      tabs: T.map((t) => ({ label: t[1], on: s.tab === t[0] ? 'true' : 'false', style: chip(s.tab === t[0]), pick: () => this.setState({ tab: t[0] }) })),
+      hint: s.tab === 'freq' ? 'From your orders in the last 12 months. The first + fills your usual quantity.' : 'Sizes you starred. Star any size here or on a product page.',
+      rows, empty: rows.length === 0,
+      selSizes: sel.length, selUnits: units,
+      addLabel: sel.length ? 'Add to cart' : 'Select sizes',
+      addAll: () => sel.length ? this.setState({ qty: {}, toast: sel.length + ' sizes · ' + units + ' units added to cart' }) : null,
+      toastOn: !!s.toast, toast: s.toast, hideToast: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

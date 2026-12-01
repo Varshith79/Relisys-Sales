@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+  <header style="background: #111827; color: #FFFFFF; padding: 12px 24px; display: flex; align-items: center; gap: 12px">
+    <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em">Relisys</span>
+    <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #374151; color: #E5E7EB">Admin</span>
+  </header>
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 16px">
+    <div style="width: 100%; max-width: 440px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 30px rgba(17,24,39,0.06)">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 22px; font-weight: 700">Sign in with SAP Business One</span>
+        <span style="font-size: 14px; color: #4B5563; line-height: 1.5">Use your SAP username and password. Only SAP users with app access can sign in here.</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #E8F0FB">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
+        <span style="font-size: 14px; color: #0B3A76"><strong>Relisys Medical Devices Limited</strong> · SAP database</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="a-user" style="font-size: 14px; font-weight: 600">SAP username</label>
+        <input id="a-user" placeholder="e.g. manager" style="height: 46px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 15px">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="a-pass" style="font-size: 14px; font-weight: 600">SAP password</label>
+        <input id="a-pass" type="password" placeholder="Password" style="height: 46px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 15px">
+      </div>
+      <a href="Visibility.dc.html" style="height: 48px; border-radius: 12px; background: #111827; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Sign in</a>
+      <div style="display: flex; gap: 10px; align-items: flex-start; background: #F5F6F8; border-radius: 10px; padding: 12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        <span style="font-size: 13px; color: #4B5563; line-height: 1.45">Your password is checked by SAP and never stored by this app. Forgot it? Ask your SAP administrator to reset it in SAP.</span>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Support: DC made</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="background: #FFFFFF; height: 64px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; flex-shrink: 0">
+    <a href="SSOrders.dc.html" aria-label="Back to Sales Orders" style="width: 44px; height: 44px; border-radius: 12px; color: #111827; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <div style="display: flex; flex-direction: column; min-width: 0">
+      <span style="font-size: 16px; font-weight: 700">{{headTitle}}</span>
+      <span style="font-size: 12px; color: #4B5563">Cares Worth Medicals</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+      <span style="{{badgeStyle}}">
+        <sc-if value="{{isPosted}}" hint-placeholder-val="{{ true }}">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </sc-if>
+        <sc-if value="{{isWaiting}}" hint-placeholder-val="{{ false }}">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        </sc-if>
+        <sc-if value="{{isFailed}}" hint-placeholder-val="{{ false }}">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+        </sc-if>
+      </span>
+      <span style="font-size: 22px; font-weight: 700; text-align: center">{{title}}</span>
+      <span style="font-size: 14px; color: #4B5563; text-align: center; line-height: 1.5">{{lead}}</span>
+      <dl style="margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 14px; font-size: 13px">
+        <dt style="color: #4B5563">DC number</dt><dd style="margin: 0; font-weight: 600">{{dcNo}}</dd>
+        <dt style="color: #4B5563">Sales Order</dt><dd style="margin: 0; font-weight: 600">271000807 · 100 boxes still open</dd>
+        <dt style="color: #4B5563">Boxes</dt><dd style="margin: 0; font-weight: 600">5 serial numbers on 3 lines</dd>
+        <dt style="color: #4B5563">Made by</dt><dd style="margin: 0; font-weight: 600">[SAP user] · 30 Nov, 5:24 pm</dd>
+        <dt style="color: #4B5563">Status</dt><dd style="margin: 0"><span style="{{pillStyle}}">{{pill}}</span></dd>
+      </dl>
+    </section>
+    <sc-if value="{{isFailed}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="padding: 12px 14px; border-radius: 12px; background: #FEE2E2; color: #991B1B; font-size: 13px; line-height: 1.5">
+        <span style="font-weight: 700">SAP said:</span> Box 275100231225010 is no longer in warehouse FGSLG. Remove it from the DC, scan another box of this size, and try again.
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 12px 16px 20px; display: flex; gap: 10px; flex-shrink: 0">
+    <a href="SSOrders.dc.html" style="flex: 1; height: 50px; border-radius: 14px; border: 1px solid #0F4C9A; color: #0F4C9A; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Done</a>
+    <a href="{{primaryHref}}" style="flex: 1; height: 50px; border-radius: 14px; background: #0F4C9A; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">{{primary}}</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["posted","waiting","failed"],"default":"posted"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.status || 'posted';
+    const pill = (bg, fg) => 'font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: ' + bg + '; color: ' + fg;
+    const badge = (bg, fg) => 'width: 64px; height: 64px; border-radius: 32px; align-self: center; display: flex; align-items: center; justify-content: center; background: ' + bg + '; color: ' + fg;
+    // DC number shown is an example of the next DCDM26 number; SAP assigns the real one.
+    const S = {
+      posted: { headTitle: 'DC made', title: 'DC 271002761 is in SAP', lead: 'Copied from SO 271000807. The 5 boxes are out of FGSLG stock and ready to dispatch.', dcNo: '271002761 (DCDM26)', pill: 'Posted to SAP', pillStyle: pill('#DCFCE7', '#166534'), badgeStyle: badge('#DCFCE7', '#166534'), primary: 'Make invoice', primaryHref: 'SSDc.dc.html' },
+      waiting: { headTitle: 'DC saved', title: 'Sending to SAP', lead: 'No connection to SAP right now. The DC is saved on this phone and goes to SAP as soon as the connection is back. Don’t scan these boxes again.', dcNo: 'Comes from SAP once sent', pill: 'Waiting for SAP', pillStyle: pill('#FEF3C7', '#92400E'), badgeStyle: badge('#FEF3C7', '#92400E'), primary: 'Send now', primaryHref: 'SSDcMade.dc.html' },
+      failed: { headTitle: 'DC not made', title: 'SAP didn’t accept the DC', lead: 'Nothing was posted. Your scans are kept on the order.', dcNo: 'None', pill: 'Not posted', pillStyle: pill('#FEE2E2', '#991B1B'), badgeStyle: badge('#FEE2E2', '#991B1B'), primary: 'Fix scans', primaryHref: 'SSOrder.dc.html' }
+    };
+    const v = S[st] || S.posted;
+    return Object.assign({}, v, { isPosted: st === 'posted', isWaiting: st === 'waiting', isFailed: st === 'failed' });
+  }
+}
+</script>
+</body>
+</html>

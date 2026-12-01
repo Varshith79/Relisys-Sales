@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff: open as customer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div role="status" style="background: #111827; color: #FFFFFF; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 10px; flex-shrink: 0">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    <span style="flex: 1; font-size: 13px; line-height: 1.4"><strong>Staff view · view only.</strong> You see what Ramdas Sales sees; orders are placed by the customer.</span>
+    <a href="AdminHome.dc.html" style="height: 36px; padding: 0 14px; border-radius: 8px; background: #FFFFFF; color: #111827; font-size: 13px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Exit</a>
+  </div>
+
+  <header style="background: #FFFFFF; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E5E7EB; flex-shrink: 0">
+    <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #0F4C9A">Relisys</span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; color: #4B5563; font-weight: 500">Ordering for · CD1374</span>
+      <span style="font-size: 16px; font-weight: 700">Ramdas Sales India Private Limited</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: #F5F6F8; border: 1px solid #E5E7EB">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="font-size: 15px; color: #4B5563">Search size, item code or product</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 14px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; color: #4B5563; font-weight: 500">Last order · 24 Nov 2026</span>
+      <span style="font-size: 15px; font-weight: 700">Order 271001055 · 6 sizes · 18 units</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 14px; font-weight: 700">Frequently ordered</span>
+      <span style="font-size: 13px; font-weight: 600; color: #4B5563">All 61 groups · 2,547 items</span>
+    </div>
+    <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+      <a href="Product.dc.html" style="display: flex; gap: 14px; padding: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; text-decoration: none; color: #111827; align-items: center">
+        <div style="width: 56px; height: 56px; border-radius: 10px; background: #E8EDF4; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5D78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3"></rect><path d="M7 9l2 6M11 9l2 6M15 9l2 6"></path></svg>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <span style="font-size: 16px; font-weight: 700">{{p.name}}</span>
+          <span style="font-size: 12px; color: #4B5563">Ø {{p.dia}} mm · L {{p.len}} mm · {{p.sizes}} sizes</span>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </sc-for>
+    <div style="display: flex; gap: 10px; align-items: flex-start; background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 12px; padding: 12px 14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+      <span style="font-size: 13px; color: #9A3412; line-height: 1.45">25 OEM groups are hidden for this customer, so they don’t appear here.</span>
+    </div>
+  </main>
+
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="AsCustomer.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0F4C9A; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      Products</a>
+    <a href="Favourites.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+      Frequent items</a>
+    <a href="Orders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12h6M9 16h4"></path></svg>
+      My orders</a>
+    <a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+      Account</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      products: [
+        { name: 'Premier+', dia: '2.25–5.00', len: '8–48', sizes: 86 },
+        { name: 'Pristine+', dia: '2.25–5.00', len: '8–48', sizes: 107 },
+        { name: 'Pristine', dia: '2.25–5.00', len: '10–48', sizes: 84 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

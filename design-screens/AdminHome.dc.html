@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff: customers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="background: #111827; color: #FFFFFF; padding: 14px 20px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Relisys</span>
+        <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #374151; color: #E5E7EB">Staff</span>
+      </div>
+      <a href="Login.dc.html" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #4B5563; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; text-decoration: none">Sign out</a>
+    </div>
+    <span style="font-size: 13px; color: #D1D5DB">Signed in with SAP · [SAP user]</span>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 20px; font-weight: 700">Customers</span>
+      <span style="font-size: 13px; color: #4B5563; line-height: 1.45">Tap a customer to open the app as them or choose the products they see.</span>
+    </div>
+    <label for="c-q" style="position: absolute; left: -9999px">Search customers</label>
+    <input id="c-q" placeholder="Search name or BP code" style="height: 46px; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; background: #FFFFFF">
+    <div style="display: flex; gap: 8px; overflow-x: auto">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+        <button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <button onClick="{{r.open}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; font: inherit; color: #111827; text-align: left; cursor: pointer; min-height: 64px">
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 700">{{r.name}}</span>
+          <span style="font-size: 12px; color: #4B5563">{{r.code}} · {{r.summary}}</span>
+        </span>
+        <span style="{{r.pillStyle}}">{{r.pill}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+    </sc-for>
+  </main>
+
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="AdminHome.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0F4C9A; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"></path></svg>
+      Customers</a>
+    <a href="AdminVisibility.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      Products shown</a>
+    <a href="AdminStaff.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      Staff access</a>
+  </nav>
+
+  <sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(17,24,39,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 5">
+      <div role="dialog" aria-label="{{sel.name}}" style="background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+        <span style="width: 40px; height: 4px; border-radius: 2px; background: #D1D5DB; align-self: center"></span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 12px; color: #4B5563; font-weight: 500">{{sel.code}}</span>
+            <span style="font-size: 18px; font-weight: 700">{{sel.name}}</span>
+          </div>
+          <button onClick="{{close}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 22px; color: #4B5563; cursor: pointer; flex-shrink: 0">×</button>
+        </div>
+        <div style="display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 12px">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px">
+            <span style="font-size: 13px; color: #4B5563">Mobile Phone in SAP</span>
+            <span style="font-size: 13px; font-weight: 600; text-align: right">{{sel.mob}}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-top: 1px solid #F1F2F4">
+            <span style="font-size: 13px; color: #4B5563">Products shown</span>
+            <span style="font-size: 13px; font-weight: 600; text-align: right">{{sel.summary}}</span>
+          </div>
+        </div>
+        <a href="AsCustomer.dc.html" style="height: 52px; border-radius: 14px; background: #0F4C9A; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Open as customer</a>
+        <a href="AdminVisibility.dc.html" style="height: 52px; border-radius: 14px; border: 1px solid #0F4C9A; color: #0F4C9A; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Choose products shown</a>
+        <sc-if value="{{sel.has}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 600">Allow sign-in</span>
+              <span style="font-size: 12px; color: #4B5563">{{sel.signText}}</span>
+            </span>
+            <button onClick="{{sel.toggle}}" aria-pressed="{{sel.pressed}}" aria-label="Allow sign-in" style="{{sel.trackStyle}}"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF"></span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{sel.none}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #92400E; background: #FEF3C7; border-radius: 10px; padding: 10px 12px; line-height: 1.45">Can’t sign in yet: add a Mobile Phone on this customer in SAP.</span>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', sel: null, blocked: {} };
+  }
+  renderVals() {
+    // Customers from SAP (OCRD). Mobile Phone = OCRD.Cellular. Products shown = rules set on "Products shown".
+    const C = [
+      ['CD1374', 'Ramdas Sales India Private Limited', true, '25 groups + 1 item hidden'],
+      ['CD1164', 'Medifocus India Private Limited', false, '1 group hidden'],
+      ['CD10116', 'Le Dawn', false, 'Sees all products'],
+      ['CO20022', 'Veiva Scientific India Pvt Ltd', false, 'Sees all products'],
+      ['CD10196', 'Sah Healthcare Private Limited New', false, 'Sees all products'],
+      ['CD10069', 'Foram Enterprise', false, 'Sees all products'],
+      ['CD10177', 'Pride Meditech Services Pvt Ltd', false, 'Sees all products'],
+      ['CD10483', 'Heart Beat Devices', false, 'Sees all products']
+    ];
+    const s = this.state;
+    const pill = (bg, fg) => 'font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; background: ' + bg + '; color: ' + fg;
+    const make = (c) => {
+      const has = c[2], on = has && !s.blocked[c[0]];
+      return {
+        code: c[0], name: c[1], summary: c[3], has, none: !has,
+        mob: has ? '+91 ••••• •••xx' : 'Not in SAP',
+        pill: !has ? 'No mobile' : on ? 'Can sign in' : 'Blocked',
+        pillStyle: !has ? pill('#FEF3C7', '#92400E') : on ? pill('#DCFCE7', '#166534') : pill('#F3F4F6', '#4B5563'),
+        signText: on ? 'Customer signs in with an SMS code' : 'Sign-in blocked by Relisys',
+        pressed: on ? 'true' : 'false',
+        trackStyle: 'width: 48px; height: 28px; border-radius: 14px; border: 0; padding: 3px; cursor: pointer; display: inline-flex; flex-shrink: 0; justify-content: ' + (on ? 'flex-end; background: #0F4C9A' : 'flex-start; background: #9CA3AF'),
+        toggle: () => this.setState({ blocked: Object.assign({}, s.blocked, { [c[0]]: on }) }),
+        open: () => this.setState({ sel: c[0] })
+      };
+    };
+    const all = C.map(make);
+    const F = [['all', 'All'], ['ready', 'Can sign in'], ['missing', 'No mobile in SAP']];
+    const filters = F.map((f) => {
+      const on = s.filter === f[0];
+      return { label: f[1], on: on ? 'true' : 'false', pick: () => this.setState({ filter: f[0] }),
+        style: 'height: 36px; padding: 0 12px; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; ' + (on ? 'background: #111827; color: #FFFFFF; border: 1px solid #111827' : 'background: #FFFFFF; color: #111827; border: 1px solid #D1D5DB') };
+    });
+    const rows = s.filter === 'all' ? all : all.filter((r) => (s.filter === 'ready' ? r.has : r.none));
+    const sel = all.find((r) => r.code === s.sel) || all[0];
+    return { filters, rows, sel, sheetOn: !!s.sel, close: () => this.setState({ sel: null }) };
+  }
+}
+</script>
+</body>
+</html>

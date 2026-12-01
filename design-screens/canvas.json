@@ -1,0 +1,387 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Cart.dc.html": {
+   "h": 844,
+   "title": "3. Cart & place order",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "title": "1. Product catalogue",
+   "w": 390,
+   "x": 0,
+   "y": 0,
+   "is_interactive": true
+  },
+  "Product.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "2. Product & size selection",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Visibility.dc.html": {
+   "x": 0,
+   "y": 1244,
+   "w": 1280,
+   "h": 1180,
+   "title": "4. Admin: hide products per customer",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Login.dc.html": {
+   "x": -470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "0. Customer sign in",
+   "is_interactive": true
+  },
+  "AdminLogin.dc.html": {
+   "x": -1360,
+   "y": 1244,
+   "w": 1280,
+   "h": 800,
+   "title": "0. Admin sign in (SAP user)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Users.dc.html": {
+   "x": 0,
+   "y": 2544,
+   "w": 1280,
+   "h": 900,
+   "title": "5. Admin: customer logins",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Staff.dc.html": {
+   "x": 0,
+   "y": 3564,
+   "w": 1280,
+   "h": 900,
+   "title": "6. Admin: staff access (SAP users)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Orders.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4. My orders & tracking",
+   "is_interactive": true
+  },
+  "Favourites.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5. Frequent items",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6. Notifications",
+   "is_interactive": true
+  },
+  "Account.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "7. Account",
+   "is_interactive": true
+  },
+  "Help.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "8. Help & contact",
+   "is_interactive": true
+  },
+  "StaffLogin.dc.html": {
+   "x": 2200,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "S1. Staff sign in (SAP user)",
+   "is_interactive": true
+  },
+  "AdminHome.dc.html": {
+   "x": 2670,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "S2. Staff: customers",
+   "is_interactive": true
+  },
+  "AsCustomer.dc.html": {
+   "x": 3140,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "S3. Staff: open as customer",
+   "is_interactive": true
+  },
+  "AdminVisibility.dc.html": {
+   "x": 3610,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "S4. Staff: products shown",
+   "is_interactive": true
+  },
+  "AdminStaff.dc.html": {
+   "x": 4080,
+   "y": 1244,
+   "w": 390,
+   "h": 844,
+   "title": "S5. Staff: staff access",
+   "is_interactive": true
+  },
+  "SSLogin.dc.html": {
+   "x": 2200,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D1. Sales Support sign in",
+   "is_interactive": true
+  },
+  "SSOrders.dc.html": {
+   "x": 2670,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D2. Home: orders, DCs, today",
+   "is_interactive": true
+  },
+  "SSOrder.dc.html": {
+   "x": 3140,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D3. Order: scan boxes",
+   "is_interactive": true
+  },
+  "SSScan.dc.html": {
+   "x": 3610,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D4. Scanner & scan results",
+   "is_interactive": true
+  },
+  "SSReview.dc.html": {
+   "x": 4080,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D5. Make DC or invoice from the SO",
+   "is_interactive": true
+  },
+  "SSDcMade.dc.html": {
+   "x": 4550,
+   "y": 2580,
+   "w": 390,
+   "h": 844,
+   "title": "D6. DC made",
+   "is_interactive": true
+  },
+  "SSDc.dc.html": {
+   "x": 2200,
+   "y": 3844,
+   "w": 390,
+   "h": 844,
+   "title": "I1. DC: check boxes",
+   "is_interactive": true
+  },
+  "SSDcScan.dc.html": {
+   "x": 2670,
+   "y": 3844,
+   "w": 390,
+   "h": 844,
+   "title": "I2. Check-box scanner",
+   "is_interactive": true
+  },
+  "SSInvoice.dc.html": {
+   "x": 3140,
+   "y": 3844,
+   "w": 390,
+   "h": 844,
+   "title": "I3. Review invoice & prices",
+   "is_interactive": true
+  },
+  "SSInvMade.dc.html": {
+   "x": 3610,
+   "y": 3844,
+   "w": 390,
+   "h": 844,
+   "title": "I4. Invoice made",
+   "is_interactive": true
+  },
+  "SSCustomers.dc.html": {
+   "x": 2200,
+   "y": 5108,
+   "w": 390,
+   "h": 844,
+   "title": "N1. New invoice: pick customer",
+   "is_interactive": true
+  },
+  "SSDirect.dc.html": {
+   "x": 2670,
+   "y": 5108,
+   "w": 390,
+   "h": 844,
+   "title": "N2. Direct invoice: scan, price, make",
+   "is_interactive": true
+  },
+  "SSReport.dc.html": {
+   "x": 3140,
+   "y": 5108,
+   "w": 390,
+   "h": 844,
+   "title": "R1. Report: DCs, invoices, customers, people",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-25T13:20:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "t1",
+  "t2",
+  "t3",
+  "shape-0bcsdz",
+  "shape-g63v0n",
+  "video1",
+  "video2",
+  "t4",
+  "t5",
+  "t6"
+ ],
+ "notes": {
+  "shape-0bcsdz": {
+   "h": 120,
+   "kind": "rect",
+   "w": 120,
+   "x": -317,
+   "y": 3418
+  },
+  "shape-g63v0n": {
+   "h": 120,
+   "kind": "rect",
+   "w": 120,
+   "x": 1963,
+   "y": 1963
+  },
+  "t1": {
+   "kind": "title1",
+   "maxW": 3760,
+   "text": "Customer order placement (mobile)",
+   "w": 240,
+   "x": -470,
+   "y": -300
+  },
+  "t2": {
+   "x": -1360,
+   "y": 944,
+   "text": "Staff screens on a laptop (same app in a browser)",
+   "kind": "title1",
+   "maxW": 2640
+  },
+  "t3": {
+   "x": 2200,
+   "y": 944,
+   "text": "Staff screens in the same app (phone)",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "video1": {
+   "kind": "link",
+   "x": 0,
+   "y": 4584,
+   "href": "https://claude.ai/artifact/Q44ha9z7Em7fxnjn9ZsYeU",
+   "title": "Relisys Order App Demo",
+   "linkKind": "motion"
+  },
+  "video2": {
+   "kind": "link",
+   "x": 0,
+   "y": 4736,
+   "href": "https://claude.ai/artifact/TnvTJ1eagJ8uBTxWHT5du3",
+   "title": "Relisys Customer App Demo",
+   "linkKind": "motion"
+  },
+  "t4": {
+   "x": 2200,
+   "y": 2280,
+   "text": "Sales Support: Sales Order → DC or invoice (phone)",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "t5": {
+   "x": 2200,
+   "y": 3544,
+   "text": "Sales Support: DC → invoice (phone)",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t6": {
+   "x": 2200,
+   "y": 4808,
+   "text": "Sales Support: direct invoice, no order (phone)",
+   "kind": "title1",
+   "maxW": 860
+  }
+ },
+ "order": [
+  "Login.dc.html",
+  "Main.dc.html",
+  "Product.dc.html",
+  "Cart.dc.html",
+  "Orders.dc.html",
+  "Favourites.dc.html",
+  "Notifications.dc.html",
+  "Account.dc.html",
+  "Help.dc.html",
+  "Visibility.dc.html",
+  "AdminLogin.dc.html",
+  "Users.dc.html",
+  "Staff.dc.html",
+  "StaffLogin.dc.html",
+  "AdminHome.dc.html",
+  "AsCustomer.dc.html",
+  "AdminVisibility.dc.html",
+  "AdminStaff.dc.html",
+  "SSLogin.dc.html",
+  "SSOrders.dc.html",
+  "SSOrder.dc.html",
+  "SSScan.dc.html",
+  "SSReview.dc.html",
+  "SSDcMade.dc.html",
+  "SSDc.dc.html",
+  "SSDcScan.dc.html",
+  "SSInvoice.dc.html",
+  "SSInvMade.dc.html",
+  "SSCustomers.dc.html",
+  "SSDirect.dc.html",
+  "SSReport.dc.html"
+ ],
+ "pages": [],
+ "title": "B2B Ordering App Design"
+}

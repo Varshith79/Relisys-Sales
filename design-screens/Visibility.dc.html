@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: hide products per customer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column">
+  <header style="background: #111827; color: #FFFFFF; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em">Relisys</span>
+        <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #374151; color: #E5E7EB">Admin</span>
+      </div>
+      <nav style="display: flex; gap: 4px; flex-wrap: wrap">
+        <a href="Visibility.dc.html" style="padding: 12px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #FFFFFF; background: #374151; text-decoration: none">Product visibility</a>
+        <a href="Users.dc.html" style="padding: 12px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #D1D5DB; text-decoration: none">Customer logins</a>
+        <a href="Staff.dc.html" style="padding: 12px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #D1D5DB; text-decoration: none">Staff access</a>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center"><span style="font-size: 13px; color: #D1D5DB">Signed in with SAP</span> <a href="AdminLogin.dc.html" style="margin-left: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #FFFFFF; border: 1px solid #4B5563; text-decoration: none">Sign out</a></div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px; max-width: 1440px; width: 100%; box-sizing: border-box; margin: 0 auto; align-items: flex-start">
+    <aside style="flex: 1 1 280px; max-width: 360px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 700">1 · Select customer</span>
+      <label for="cust-search" style="position: absolute; left: -9999px">Search customers</label>
+      <input id="cust-search" placeholder="Search name or BP code" style="height: 44px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 14px">
+      <sc-for list="{{customers}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.pick}}" style="{{c.style}}">
+          <span style="font-size: 14px; font-weight: 600">{{c.name}}</span>
+          <span style="font-size: 12px; color: #4B5563">{{c.code}} · {{c.summary}}</span>
+        </button>
+      </sc-for>
+    </aside>
+
+    <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; color: #4B5563; font-weight: 500">{{selCode}}</span>
+          <span style="font-size: 19px; font-weight: 700">{{selName}}</span>
+          <span style="font-size: 14px; color: #4B5563">Customer sees <strong style="color: #111827">{{visibleItems}}</strong> of 3,611 items · <strong style="color: #111827">{{visibleGroups}}</strong> of 86 product groups</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button onClick="{{showAll}}" style="height: 44px; padding: 0 14px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #111827; cursor: pointer">Show everything</button>
+          <button onClick="{{save}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #0F4C9A; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Save</button>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; display: flex; flex-direction: column">
+        <div style="padding: 16px 20px 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E5E7EB">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between">
+            <span style="font-size: 15px; font-weight: 700">2 · Tick product groups to hide</span>
+            <span style="font-size: 13px; color: #4B5563">Unticked = shown to the customer</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+              <button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+            </sc-for>
+            <span style="flex: 1"></span>
+            <button onClick="{{hideOem}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #FDBA74; background: #FFF7ED; color: #9A3412; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Hide all 25 OEM groups</button>
+          </div>
+        </div>
+        <div style="max-height: 440px; overflow-y: auto">
+          <sc-for list="{{groups}}" as="g" hint-placeholder-count="8">
+            <label style="{{g.rowStyle}}">
+              <input type="checkbox" checked="{{g.hidden}}" onChange="{{g.toggle}}" style="width: 20px; height: 20px; accent-color: #C2410C; flex-shrink: 0">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 14px; font-weight: 600">{{g.name}}</span>
+                <span style="font-size: 12px; color: #4B5563">Group {{g.code}} · {{g.items}} items</span>
+              </span>
+              <span style="{{g.badgeStyle}}">{{g.badge}}</span>
+            </label>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between">
+          <span style="font-size: 15px; font-weight: 700">3 · Hide individual items (optional)</span>
+          <span style="font-size: 13px; color: #4B5563">For a single size inside a group that stays visible</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <label for="item-search" style="position: absolute; left: -9999px">Search item to hide</label>
+          <input id="item-search" placeholder="Item code or name, e.g. FGSRS-PRP-45048" style="flex: 1 1 260px; height: 44px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 14px">
+          <button style="height: 44px; padding: 0 16px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #111827; cursor: pointer">Hide item</button>
+        </div>
+        <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{hiddenItems}}" as="h" hint-placeholder-count="1">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 8px; background: #FFF7ED; border: 1px solid #FDBA74; font-size: 13px; color: #9A3412; font-weight: 600">{{h.label}}
+                <button onClick="{{h.remove}}" aria-label="Show this item again" style="width: 32px; height: 32px; border: 0; background: transparent; color: #9A3412; cursor: pointer; font-size: 16px">×</button>
+              </span>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #4B5563">No individual items hidden.</span>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); background: #111827; color: #FFFFFF; padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; gap: 14px; align-items: center">{{toast}}<button onClick="{{hideToast}}" aria-label="Dismiss" style="width: 32px; height: 32px; border: 0; background: transparent; color: #D1D5DB; font-size: 18px; cursor: pointer">×</button></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Demo rules. Default = everything visible; admin ticks what to hide.
+    this.state = {
+      sel: 'CD1374',
+      filter: 'all',
+      hiddenGroups: { CD1374: { 435:1,436:1,364:1,246:1,428:1,339:1,434:1,429:1,430:1,329:1,328:1,257:1,409:1,424:1,410:1,425:1,249:1,243:1,230:1,247:1,248:1,349:1,480:1,479:1,406:1 }, CD1164: { 245:1 } },
+      hiddenItems: { CD1374: ['FGSRS-PRP-45048 · Premier+ 4.50X48'] }
+    };
+  }
+  renderVals() {
+    // Item groups from SAP B1 (OITB/OITM): code, name, sellable items, items in stock
+    const G = [
+      [353,'FG Accessories',24,12],[324,'FG ADC Catheter',190,66],[343,'FG ADC Sizing Catheter',1,1],[379,'FG ALPHA NC',9,0],[378,'FG ALPHA SC',6,0],[250,'FG AMADEUS NC',10,0],[251,'FG AMADEUS SC',3,0],[234,'FG AMBER',12,0],[224,'FG ANANTH',36,0],[360,'FG Aortic VALVE SYSTEM',4,4],[317,'FG BEST',24,0],[227,'FG BMS DOMESTIC',98,3],[460,'FG Cutting Balloon Catheter',27,25],[463,'FG Drug Coated Coronary Balloon Catheter',77,45],[422,'FG Drug Coated PTA Balloon',53,27],[229,'FG ELIMINATOR',56,0],[228,'FG EMERALD',2,0],[352,'FG Emerald ADC Catheter',4,0],[231,'FG EVRONIX',27,0],[365,'FG Finished Multimedics Delivery system CATHETER',3,0],[254,'FG FORCE NC',29,15],[235,'FG GEC',5,4],[346,'FG Guiding catheter',54,31],[236,'FG Heart Valves',12,5],[442,'FG High Pressure PTA Balloon Catheter',29,24],[237,'FG JADE NC',65,0],[238,'FG JADE SC',69,1],[245,'FG job work',27,0],[523,'FG Matrix- IVL Generator',1,1],[521,'FG Matrix-IVL',14,14],[416,'FG Micro & Embolectomy Catheter',61,15],[241,"FG M'SURE-S",63,6],[252,'FG OEM CROSS SC',22,4],[381,'FG OEM NC Post Dilatation',24,0],[380,'FG OEM SC Pre Dilatation',17,0],[405,'FG Peripac-S DES',1,0],[440,'FG Peripheral Drug Eluting Stent System',17,10],[482,'FG Pocket OTSC System',3,0],[375,'FG Post Dilatation Catheter Pearl NC',144,128],[374,'FG Pre Dilatation Catheter Pearl SC',140,103],[447,'FG Premier',120,5],[242,'FG PREMIER+',86,79],[232,'FG PRISTINE',84,81],[233,'FG PRISTINE+',107,83],[444,'FG PTA Balloon Catheter',124,55],[225,'FG Quartz',1,1],[244,'FG RELEASE R',75,72],[263,'FG RUBY NC',58,45],[264,'FG RUBY SC',53,40],[467,'FG SRS Coated Covered Stent - THIVIN',20,6],[466,'FG Steerable Sheath',1,1],[451,'FG Stent Graft',77,70],[259,'FG SURETEC NC',11,0],[260,'FG SURETEC SC',11,0],[350,'FG TRACK SRL',59,16],[527,'FG Valvuloplasty Balloon Catheter',3,0],[330,'FG VEDA R NC',76,64],[239,'FG VEDA R SC',54,52],[255,'FG VENUS NC',49,0],[256,'FG VENUS SC',13,0],[342,'FG WPC catheter',3,3],
+      [435,'OEM-FG Accessories',11,5],[436,'OEM-FG ADC Catheter',20,0],[364,'OEM-FG ARCHER CATHETER',1,0],[246,'OEM-FG BMS EXPORT',61,18],[428,'OEM-FG Endostent',53,0],[339,'OEM-FG ERS EVEROBEST ULTRA',60,8],[434,'OEM-FG GEC catheter',2,0],[429,'OEM-FG Infinity SRS',2,0],[430,'OEM-FG Intima',62,0],[329,'OEM-FG INVENT NC',23,0],[328,'OEM-FG INVENT SC',27,0],[257,'OEM-FG KATHY NC',1,0],[409,'OEM-FG Post Dilatation Catheter BEST CROSS NC',31,0],[424,'OEM-FG Post Dilatation Catheter SLEEK NC',59,4],[410,'OEM-FG PRE Dilatation Catheter BEST CROSS SC',15,0],[425,'OEM-FG PRE Dilatation Catheter SWIFT SC',55,2],[249,'OEM-FG REGIME SRS',66,7],[243,'OEM-FG REIVAS Catheter',133,0],[230,'OEM-FG Reivas Epitome ERS',124,0],[247,'OEM-FG SAVIOUR ERS',69,17],[248,'OEM-FG TRACK',72,17],[349,'OEM-FG TRACK EVL',60,9],[480,'OEM-FG TRACK-N Pro NC',23,0],[479,'OEM-FG TRACK-S Pro SC',17,0],[406,'OEM-FG Velox Catheter',16,1]
+    ];
+    const C = [
+      ['CD1374','Ramdas Sales India Private Limited'],['CD10177','Pride Meditech Services Pvt Ltd'],['CD1164','Medifocus India Private Limited'],['CD10116','Le Dawn'],
+      ['CO20022','Veiva Scientific India Pvt Ltd'],['CD10196','Sah Healthcare Private Limited New'],['CD10069','Foram Enterprise'],['CD10483','Heart Beat Devices']
+    ];
+    const s = this.state;
+    const sel = s.sel;
+    const hg = s.hiddenGroups[sel] || {};
+    const hi = s.hiddenItems[sel] || [];
+    const setGroups = (next) => this.setState({ hiddenGroups: Object.assign({}, s.hiddenGroups, { [sel]: next }) });
+    const isOem = (g) => g[1].indexOf('OEM-FG') === 0;
+    const shown = G.filter((g) => s.filter === 'all' || (s.filter === 'fg' && !isOem(g)) || (s.filter === 'oem' && isOem(g)) || (s.filter === 'hidden' && hg[g[0]]));
+    const groups = shown.map((g) => {
+      const h = !!hg[g[0]];
+      return {
+        code: g[0], name: g[1], items: g[2], stock: g[3], hidden: h,
+        badge: h ? 'Hidden' : 'Shown',
+        badgeStyle: 'font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; ' + (h ? 'background: #FFEDD5; color: #9A3412' : 'background: #DCFCE7; color: #166534'),
+        rowStyle: 'display: flex; align-items: center; gap: 14px; padding: 10px 20px; min-height: 56px; box-sizing: border-box; border-top: 1px solid #F1F2F4; cursor: pointer; background: ' + (h ? '#FFFBF5' : '#FFFFFF'),
+        toggle: () => { const n = Object.assign({}, hg); if (h) delete n[g[0]]; else n[g[0]] = 1; setGroups(n); }
+      };
+    });
+    const hiddenCount = (code) => {
+      const m = s.hiddenGroups[code] || {};
+      return G.filter((g) => m[g[0]]).reduce((a, g) => a + g[2], 0) + (s.hiddenItems[code] || []).length;
+    };
+    const customers = C.map((c) => {
+      const gN = Object.keys(s.hiddenGroups[c[0]] || {}).length;
+      const iN = (s.hiddenItems[c[0]] || []).length;
+      return {
+        code: c[0], name: c[1],
+        summary: gN || iN ? (gN ? gN + ' groups' : '') + (gN && iN ? ' + ' : '') + (iN ? iN + ' item' + (iN > 1 ? 's' : '') : '') + ' hidden' : 'sees everything',
+        pick: () => this.setState({ sel: c[0] }),
+        style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; min-height: 44px; border-radius: 10px; font: inherit; color: #111827; cursor: pointer; text-align: left; ' + (c[0] === sel ? 'background: #E8F0FB; border: 1px solid #0F4C9A' : 'background: #FFFFFF; border: 1px solid #E5E7EB')
+      };
+    });
+    const fdefs = [['all','All 86 groups'],['fg','FG (61)'],['oem','OEM-FG (25)'],['hidden','Hidden only']];
+    const filters = fdefs.map((f) => ({
+      label: f[1], pick: () => this.setState({ filter: f[0] }),
+      style: 'height: 36px; padding: 0 12px; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (s.filter === f[0] ? 'background: #111827; color: #FFFFFF; border: 1px solid #111827' : 'background: #FFFFFF; color: #111827; border: 1px solid #D1D5DB')
+    }));
+    const oemAll = {}; G.filter(isOem).forEach((g) => { oemAll[g[0]] = 1; });
+    const visibleItems = 3611 - hiddenCount(sel);
+    return {
+      toastOn: !!this.state.toast, toast: this.state.toast || '', hideToast: () => this.setState({ toast: '' }),
+      save: () => this.setState({ toast: 'Saved. ' + (C.find((c) => c[0] === sel) || C[0])[1] + ' now sees ' + visibleItems.toLocaleString('en-IN') + ' items.' }),
+      customers, groups, filters,
+      selCode: sel, selName: (C.find((c) => c[0] === sel) || C[0])[1],
+      visibleItems: visibleItems.toLocaleString('en-IN'),
+      visibleGroups: 86 - Object.keys(hg).length,
+      hideOem: () => setGroups(Object.assign({}, hg, oemAll)),
+      showAll: () => this.setState({ hiddenGroups: Object.assign({}, s.hiddenGroups, { [sel]: {} }), hiddenItems: Object.assign({}, s.hiddenItems, { [sel]: [] }) }),
+      hiddenItems: hi.map((label, i) => ({ label, remove: () => this.setState({ hiddenItems: Object.assign({}, s.hiddenItems, { [sel]: hi.filter((_, j) => j !== i) }) }) })),
+      hasItems: hi.length > 0, noItems: hi.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

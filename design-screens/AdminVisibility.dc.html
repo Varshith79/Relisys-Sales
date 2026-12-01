@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff: products shown</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="background: #111827; color: #FFFFFF; padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <a href="AdminHome.dc.html" aria-label="Back to customers" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </a>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+        <span style="font-size: 17px; font-weight: 700">Products shown</span>
+        <span style="font-size: 12px; color: #D1D5DB">CD1374 · Ramdas Sales India Private Limited</span>
+      </span>
+    </div>
+  </header>
+
+  <div style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+    <span style="font-size: 14px; color: #4B5563">Customer sees <strong style="color: #111827">{{visibleItems}}</strong> of 3,611 items · <strong style="color: #111827">{{visibleGroups}}</strong> of 86 groups</span>
+    <div style="display: flex; gap: 8px; overflow-x: auto">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <main style="flex: 1; overflow-y: auto; background: #FFFFFF">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="8">
+      <div style="{{g.rowStyle}}">
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 600">{{g.name}}</span>
+          <span style="font-size: 12px; color: {{g.subColor}}">{{g.sub}}</span>
+        </span>
+        <button onClick="{{g.toggle}}" aria-pressed="{{g.pressed}}" aria-label="{{g.aria}}" style="{{g.trackStyle}}"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF"></span></button>
+      </div>
+    </sc-for>
+  </main>
+
+  <div style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 12px 16px 20px; display: flex; gap: 10px; flex-shrink: 0">
+    <a href="AsCustomer.dc.html" style="flex: 1; height: 50px; border-radius: 12px; border: 1px solid #0F4C9A; color: #0F4C9A; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Open as customer</a>
+    <button onClick="{{save}}" style="flex: 1; height: 50px; border: 0; border-radius: 12px; background: #0F4C9A; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Save</button>
+  </div>
+
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="AdminHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"></path></svg>
+      Customers</a>
+    <a href="AdminVisibility.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0F4C9A; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      Products shown</a>
+    <a href="AdminStaff.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 80px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      Staff access</a>
+  </nav>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 170px; background: #111827; color: #FFFFFF; padding: 12px 8px 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; gap: 10px; align-items: center">
+      <span style="flex: 1">{{toast}}</span>
+      <button onClick="{{hideToast}}" aria-label="Dismiss" style="width: 36px; height: 36px; border: 0; background: transparent; color: #D1D5DB; font-size: 18px; cursor: pointer">×</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Same rules as the laptop board: Ramdas Sales has the 25 OEM groups hidden.
+    const oem = [435,436,364,246,428,339,434,429,430,329,328,257,409,424,410,425,249,243,230,247,248,349,480,479,406];
+    const h = {}; oem.forEach((c) => { h[c] = 1; });
+    this.state = { filter: 'all', hidden: h, toast: '' };
+  }
+  renderVals() {
+    // Item groups from SAP B1 (OITB): code, name, sellable items
+    const G = [
+      [353,'FG Accessories',24],[324,'FG ADC Catheter',190],[343,'FG ADC Sizing Catheter',1],[379,'FG ALPHA NC',9],[378,'FG ALPHA SC',6],[250,'FG AMADEUS NC',10],[251,'FG AMADEUS SC',3],[234,'FG AMBER',12],[224,'FG ANANTH',36],[360,'FG Aortic VALVE SYSTEM',4],[317,'FG BEST',24],[227,'FG BMS DOMESTIC',98],[460,'FG Cutting Balloon Catheter',27],[463,'FG Drug Coated Coronary Balloon Catheter',77],[422,'FG Drug Coated PTA Balloon',53],[229,'FG ELIMINATOR',56],[228,'FG EMERALD',2],[352,'FG Emerald ADC Catheter',4],[231,'FG EVRONIX',27],[365,'FG Finished Multimedics Delivery system CATHETER',3],[254,'FG FORCE NC',29],[235,'FG GEC',5],[346,'FG Guiding catheter',54],[236,'FG Heart Valves',12],[442,'FG High Pressure PTA Balloon Catheter',29],[237,'FG JADE NC',65],[238,'FG JADE SC',69],[245,'FG job work',27],[523,'FG Matrix- IVL Generator',1],[521,'FG Matrix-IVL',14],[416,'FG Micro & Embolectomy Catheter',61],[241,"FG M'SURE-S",63],[252,'FG OEM CROSS SC',22],[381,'FG OEM NC Post Dilatation',24],[380,'FG OEM SC Pre Dilatation',17],[405,'FG Peripac-S DES',1],[440,'FG Peripheral Drug Eluting Stent System',17],[482,'FG Pocket OTSC System',3],[375,'FG Post Dilatation Catheter Pearl NC',144],[374,'FG Pre Dilatation Catheter Pearl SC',140],[447,'FG Premier',120],[242,'FG PREMIER+',86],[232,'FG PRISTINE',84],[233,'FG PRISTINE+',107],[444,'FG PTA Balloon Catheter',124],[225,'FG Quartz',1],[244,'FG RELEASE R',75],[263,'FG RUBY NC',58],[264,'FG RUBY SC',53],[467,'FG SRS Coated Covered Stent - THIVIN',20],[466,'FG Steerable Sheath',1],[451,'FG Stent Graft',77],[259,'FG SURETEC NC',11],[260,'FG SURETEC SC',11],[350,'FG TRACK SRL',59],[527,'FG Valvuloplasty Balloon Catheter',3],[330,'FG VEDA R NC',76],[239,'FG VEDA R SC',54],[255,'FG VENUS NC',49],[256,'FG VENUS SC',13],[342,'FG WPC catheter',3],
+      [435,'OEM-FG Accessories',11],[436,'OEM-FG ADC Catheter',20],[364,'OEM-FG ARCHER CATHETER',1],[246,'OEM-FG BMS EXPORT',61],[428,'OEM-FG Endostent',53],[339,'OEM-FG ERS EVEROBEST ULTRA',60],[434,'OEM-FG GEC catheter',2],[429,'OEM-FG Infinity SRS',2],[430,'OEM-FG Intima',62],[329,'OEM-FG INVENT NC',23],[328,'OEM-FG INVENT SC',27],[257,'OEM-FG KATHY NC',1],[409,'OEM-FG Post Dilatation Catheter BEST CROSS NC',31],[424,'OEM-FG Post Dilatation Catheter SLEEK NC',59],[410,'OEM-FG PRE Dilatation Catheter BEST CROSS SC',15],[425,'OEM-FG PRE Dilatation Catheter SWIFT SC',55],[249,'OEM-FG REGIME SRS',66],[243,'OEM-FG REIVAS Catheter',133],[230,'OEM-FG Reivas Epitome ERS',124],[247,'OEM-FG SAVIOUR ERS',69],[248,'OEM-FG TRACK',72],[349,'OEM-FG TRACK EVL',60],[480,'OEM-FG TRACK-N Pro NC',23],[479,'OEM-FG TRACK-S Pro SC',17],[406,'OEM-FG Velox Catheter',16]
+    ];
+    const s = this.state, hg = s.hidden;
+    const isOem = (g) => g[1].indexOf('OEM-FG') === 0;
+    const shown = G.filter((g) => s.filter === 'all' || (s.filter === 'fg' && !isOem(g)) || (s.filter === 'oem' && isOem(g)) || (s.filter === 'hidden' && hg[g[0]]));
+    const groups = shown.map((g) => {
+      const h = !!hg[g[0]];
+      return {
+        name: g[1],
+        sub: g[2] + ' items · ' + (h ? 'Hidden from customer' : 'Shown'),
+        subColor: h ? '#9A3412' : '#4B5563',
+        pressed: h ? 'false' : 'true',
+        aria: (h ? 'Show ' : 'Hide ') + g[1],
+        rowStyle: 'display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid #F1F2F4; background: ' + (h ? '#FFFBF5' : '#FFFFFF'),
+        trackStyle: 'width: 48px; height: 28px; border-radius: 14px; border: 0; padding: 3px; cursor: pointer; display: inline-flex; flex-shrink: 0; justify-content: ' + (h ? 'flex-start; background: #9CA3AF' : 'flex-end; background: #0F4C9A'),
+        toggle: () => { const n = Object.assign({}, hg); if (h) delete n[g[0]]; else n[g[0]] = 1; this.setState({ hidden: n }); }
+      };
+    });
+    const hiddenItems = G.filter((g) => hg[g[0]]).reduce((a, g) => a + g[2], 0) + 1;
+    const visibleItems = (3611 - hiddenItems).toLocaleString('en-IN');
+    const F = [['all', 'All 86'], ['fg', 'FG (61)'], ['oem', 'OEM-FG (25)'], ['hidden', 'Hidden']];
+    const filters = F.map((f) => {
+      const on = s.filter === f[0];
+      return { label: f[1], on: on ? 'true' : 'false', pick: () => this.setState({ filter: f[0] }),
+        style: 'height: 36px; padding: 0 12px; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; ' + (on ? 'background: #111827; color: #FFFFFF; border: 1px solid #111827' : 'background: #FFFFFF; color: #111827; border: 1px solid #D1D5DB') };
+    });
+    return {
+      groups, filters, visibleItems,
+      visibleGroups: 86 - Object.keys(hg).length,
+      save: () => this.setState({ toast: 'Saved. Ramdas Sales now sees ' + visibleItems + ' items.' }),
+      toastOn: !!s.toast, toast: s.toast, hideToast: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

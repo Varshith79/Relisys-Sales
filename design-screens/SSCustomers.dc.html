@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Support: new invoice, pick customer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <header style="background: #FFFFFF; padding: 16px 20px 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E5E7EB; flex-shrink: 0">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #0F4C9A">Relisys</span>
+      <span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #E8EDF4; color: #0F4C9A">Sales Support</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 20px; font-weight: 700">New invoice</span>
+      <span style="font-size: 12px; color: #4B5563">No Sales Order or DC. Pick the customer, then scan the boxes.</span>
+    </div>
+    <label for="c-q" style="position: absolute; left: -9999px">Search customers</label>
+    <div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 12px; background: #F5F6F8; border: 1px solid #E5E7EB">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="c-q" placeholder="Search customer name or BP code" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 15px; min-width: 0; background: transparent">
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; color: #4B5563; letter-spacing: .02em">INVOICED DIRECTLY BEFORE</span>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <a href="SSDirect.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; color: #111827; text-decoration: none; min-height: 64px">
+        <span style="width: 40px; height: 40px; border-radius: 10px; background: #E8EDF4; color: #0F4C9A; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{r.initials}}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">{{r.name}}</span>
+          <span style="font-size: 12px; color: #4B5563">{{r.code}} · {{r.note}}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </sc-for>
+    <span style="font-size: 12px; color: #4B5563; text-align: center; padding: 6px 0">Search finds every active customer in SAP.</span>
+  </main>
+
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="SSOrders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12h6M9 16h4"></path></svg>
+      Orders</a>
+    <a href="SSOrders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+      DCs</a>
+    <a href="SSCustomers.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #0F4C9A; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M13 12v6M10 15h6"></path></svg>
+      New invoice</a>
+    <a href="SSOrders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
+      Today</a>
+    <a href="SSReport.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      Report</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Customers with direct A/R invoices (ARID26, no SO or DC) since Sep 2026, most first (RMDL_LIVE).
+    const C = [
+      ['CD1374', 'Ramdas Sales India Private Limited', '9 direct invoices · last 31 Oct 2026'],
+      ['CD10177', 'Pride Meditech Services Pvt Ltd', '4 direct invoices · last 9 Nov 2026'],
+      ['CD10061', 'District Hospital Kannur', '4 direct invoices · last 30 Sep 2026'],
+      ['CD10214', 'Seva Medical Equipments Pvt Ltd', '3 direct invoices · last 30 Sep 2026'],
+      ['CD1190', 'Sabvrddhi Enterprises Private Limited', '2 direct invoices · last 19 Oct 2026'],
+      ['CD10252', 'Sri Venkateswara Institute of Medical Science', '2 direct invoices · last 6 Oct 2026']
+    ];
+    const rows = C.map((c) => ({ code: c[0], name: c[1], note: c[2], initials: c[1].split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase() }));
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

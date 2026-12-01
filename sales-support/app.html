@@ -1,0 +1,443 @@
+<title>Relisys Sales Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Same light look as the Relisys order app. Phone-width column, centred on wide screens. */
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#E5E7EB;--line2:#F1F2F4;--brand:#0F4C9A;--brand-soft:#E8EDF4;--warn-bg:#FEF3C7;--warn:#92400E;--ok-bg:#DCFCE7;--ok:#166534;--bad-bg:#FEE2E2;--bad:#991B1B;--outer:#E9ECF1;color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:var(--outer);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#app{max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shdr{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.shdr .sub{color:var(--muted)}
+.shdr .brand{color:var(--brand)}
+.hdr-row{display:flex;align-items:center;gap:8px}
+.sbadge{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand)}
+.sbtn{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:600}
+.back{width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-left:-8px;flex-shrink:0;padding:0}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.h1{font-size:20px;font-weight:700}
+.h2{font-size:17px;font-weight:700}
+.sub{font-size:12px;color:var(--muted)}
+.tiny{font-size:11px;color:var(--muted)}
+.main{flex:1;overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.main>*{flex-shrink:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.pad{padding:14px}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.b{font-weight:700}.sb{font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.search input{flex:1;border:0;background:transparent;font-size:15px;outline:none;min-width:0}
+.btn{height:50px;border-radius:14px;border:0;background:var(--brand);color:#fff;font-size:15px;font-weight:600;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.dark{background:var(--brand)}
+.btn.ghost{background:var(--surface);color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{height:40px;border-radius:10px;font-size:14px;padding:0 14px}
+.btn[disabled]{opacity:.45}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#E5E7EB;border-radius:10px;padding:4px}
+.seg button{height:40px;border:0;border-radius:8px;font-size:13px;font-weight:600;background:transparent;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-grey{background:#F3F4F6;color:#374151}.p-blue{background:var(--brand-soft);color:var(--brand)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.bar.done i{background:#16A34A}
+.ln{padding:10px 14px;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:6px}
+.ln:first-child{border-top:0}
+.ln.full{background:#F7FCF8}
+.boxes{display:flex;flex-wrap:wrap;gap:6px}
+.box{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 9px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:600;border:0}
+.box.chk{background:var(--ok-bg);color:var(--ok);padding-right:9px}
+.box.todo{background:#F3F4F6;color:var(--muted);padding-right:9px}
+.box b{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.foot{background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;flex-shrink:0}
+.foot .btn{flex:1}
+.flash{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45}
+.flash.ok{background:var(--ok-bg);color:var(--ok)}.flash.bad{background:var(--bad-bg);color:var(--bad)}.flash.warn{background:var(--warn-bg);color:var(--warn)}
+.flash .t{font-weight:700;font-size:14px}
+.entry{display:flex;gap:8px}
+.entry input{flex:1;min-width:0;height:46px;border:1px solid #D1D5DB;border-radius:12px;padding:0 12px;font-size:15px;background:var(--surface)}
+.field{height:50px;border:1px solid #D1D5DB;border-radius:12px;padding:0 14px;font-size:16px;background:var(--surface);width:100%}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.5}
+.demo{font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:8px;line-height:1.45}
+.demob{height:40px;border-radius:10px;border:1px dashed #D97706;background:#FFFBEB;color:var(--warn);font-weight:600;font-size:13px;padding:0 12px}
+.err{font-size:13px;color:#B91C1C;line-height:1.45}
+.empty{background:var(--surface);border:1px dashed #D1D5DB;border-radius:14px;padding:24px 16px;text-align:center;color:var(--muted);line-height:1.5}
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+pre.code{margin:0;background:#0B1220;color:#D1E4FF;border-radius:10px;padding:12px;font-size:11px;line-height:1.5;overflow:auto;max-height:320px}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);padding:4px 0}
+.sheet{position:absolute;inset:0;background:rgba(17,24,39,.45);display:flex;flex-direction:column;justify-content:flex-end;z-index:8}
+.sheet>div{background:var(--surface);border-radius:20px 20px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:86%;overflow-y:auto}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:600;z-index:9}
+.big{width:64px;height:64px;border-radius:32px;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center;align-self:center}
+/* camera */
+#cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+#cam[hidden]{display:none}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam .frame{position:absolute;left:50%;top:42%;width:min(64vw,280px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.9)}
+#cam .frame.ok{border-color:#22C55E}#cam .frame.bad{border-color:#EF4444}
+#cam .top{position:relative;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;color:#fff;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+#cam .top span{flex:1;font-weight:600;font-size:14px;line-height:1.35}
+#cam .top button{height:40px;padding:0 14px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+#cam .top button.done{background:#fff;color:#111827}
+#cam .msg{position:absolute;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));border-radius:14px;padding:14px;background:rgba(17,24,39,.92);color:#fff;font-size:14px;line-height:1.45}
+#cam .msg.ok{background:#166534}#cam .msg.bad{background:#991B1B}
+#cam .msg b{display:block;font-size:16px}
+#cam .photo{position:absolute;left:14px;right:14px;bottom:calc(112px + env(safe-area-inset-bottom,0px));height:48px;border-radius:12px;border:0;background:#fff;color:#111827;font-weight:700;font-size:15px}
+#cam .cnt{position:absolute;right:14px;top:calc(70px + env(safe-area-inset-top,0px));background:rgba(17,24,39,.8);color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+</style>
+<div id="app"><div class="main" style="align-items:center;justify-content:center;color:var(--muted)">Loading Relisys data…</div></div>
+<div id="cam" hidden></div>
+<script src="data.js"></script>
+<script>
+var I={back:'<path d="M15 18l-6-6 6-6"/>',scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 9h2v2H8zM14 9h2v2h-2zM8 13h2v2H8zM13 14h3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',next:'<path d="M9 6l6 6-6 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'};
+function ic(n,sz,col){return '<svg width="'+(sz||20)+'" height="'+(sz||20)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(s){if(!s)return '';s=String(s).replace(/-/g,'');return (+s.slice(6,8))+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4);}
+function today(){var d=new Date();return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);}
+function isoToday(){var t=today();return t.slice(0,4)+'-'+t.slice(4,6)+'-'+t.slice(6);}
+function store(k,v){try{if(v===undefined){var x=localStorage.getItem('rss_'+k);return x?JSON.parse(x):null;}localStorage.setItem('rss_'+k,JSON.stringify(v));}catch(e){return null;}}
+
+var D,S,SN={},DCSN={};
+// ---------- data ----------
+function prep(){
+  D.stock.forEach(function(g){g[4].split(';').forEach(function(r){var p=r.split('-'),a=+p[0],b=p.length>1?+p[1]:a;for(var k=a;k<=b;k++){var sn=g[3]+('00'+k).slice(-3);(SN[sn]=SN[sn]||[]).push({i:g[0],lot:g[1],exp:g[2]});}});});
+  D.dcs.forEach(function(dc){dc.sn.forEach(function(x){DCSN[x[1]]={k:'S'+dc.e,ln:x[0]};});});
+}
+function iname(c){return (D.items[c]||c).replace(/\s*\(Dom\)\s*/,' ').replace(/\s+/g,' ').trim();}
+function order(e){return D.orders.find(function(o){return o.e===+e;});}
+function sapDc(e){return D.dcs.find(function(d){return d.e===+e;});}
+function gtinItem(g){return (S.gtin&&S.gtin[g])||D.gtin[g]||null;}
+// in-app documents (DCs and invoices made here; waiting for SAP)
+function docs(type){return S.posted.filter(function(p){return !type||p.type===type;});}
+function postedQty(oe,ln){var n=0;docs('dc').forEach(function(p){if(p.soE===oe)p.lines.forEach(function(l){if(l.ln===ln)n+=l.sn.length;});});return n;}
+function scansOf(oe){return S.scans[oe]||(S.scans[oe]=[]);}
+function scannedOn(oe,ln){return scansOf(oe).filter(function(x){return x.ln===ln;}).length;}
+function openOf(o,l){return Math.max(0,l[3]-postedQty(o.e,l[0]));}
+function leftOf(o,l){return Math.max(0,openOf(o,l)-scannedOn(o.e,l[0]));}
+function orderOpen(o){var n=0;o.lines.forEach(function(l){n+=openOf(o,l);});return n;}
+function invoiced(k){return docs('inv').some(function(p){return p.base===k;});}
+// A DC for invoicing: SAP ones ('S'+DocEntry) and ones made here ('L'+ref)
+function dcView(k){
+  if(k[0]==='S'){var d=sapDc(k.slice(1));if(!d)return null;
+    return {k:k,sap:true,n:d.n,d:d.d,c:d.c,cn:d.cn,so:d.so,lines:d.lines.map(function(l){return {ln:l[0],i:l[1],q:l[3],sn:d.sn.filter(function(s){return s[0]===l[0];}).map(function(s){return s[1];})};})};}
+  var p=S.posted.find(function(x){return x.k===k.slice(1);});if(!p)return null;
+  return {k:k,sap:false,n:p.k,d:p.d,c:p.c,cn:p.cn,so:p.so,soE:p.soE,lines:p.lines.map(function(l){return {ln:l.ln,i:l.i,q:l.sn.length,sn:l.sn.map(function(x){return x.sn;})};})};}
+function dcBoxes(v){var n=0;v.lines.forEach(function(l){n+=l.q;});return n;}
+function openDcs(){var L=D.dcs.map(function(d){return 'S'+d.e;}).concat(docs('dc').map(function(p){return 'L'+p.k;}));return L.filter(function(k){return !invoiced(k);}).map(dcView).filter(Boolean);}
+function whereIs(sn,exceptOe){
+  for(var oe in S.scans){if(+oe!==+exceptOe&&S.scans[oe].some(function(x){return x.sn===sn;}))return 'SO '+order(oe).n+' (scanned, not posted)';}
+  var p=docs('dc').find(function(p){return p.lines.some(function(l){return l.sn.some(function(x){return x.sn===sn;});});});
+  if(p)return 'DC '+p.k+' made in this app';
+  if(DCSN[sn])return 'DC '+sapDc(DCSN[sn].k.slice(1)).n+' in SAP';
+  return null;}
+
+// ---------- GS1 label code ----------
+// Relisys box labels carry a DataMatrix with (01) GTIN (17) expiry YYMMDD (10) lot (21) serial. Today's labels encode the
+// printed text itself, "(01)<ETX>8907…\n(17)<ETX>280514…", not true GS1 with FNC1 separators; both forms are read.
+// Accepts the raw scan (with or without GS separators), the printed "(01)…(21)…" text, or a serial number alone.
+var FIX={'00':18,'01':14,'02':14,'11':6,'13':6,'15':6,'17':6};
+function parseCode(raw){
+  var s=String(raw||'').replace(/^\s+|\s+$/g,'').replace(/^\](d2|Q3|C1|e0)/,'').replace(/^[\x1dè]+/,'').replace(/è/g,'\x1d');
+  var o={raw:String(raw||'')},m;
+  if(/\(\d\d\)/.test(s)){s=s.replace(/[\x00-\x1c\x1e\x1f]/g,' ');var re=/\((\d{2,4})\)\s*([^(\x1d]*)/g;while((m=re.exec(s)))o[m[1]]=m[2].replace(/[^0-9A-Za-z\-]/g,'');}
+  else if(/^01\d{14}\d{2}/.test(s)||/^17\d{6}10./.test(s)||(/^\d{2}/.test(s)&&s.indexOf('\x1d')>0)){
+    var i=0;
+    while(i<s.length){
+      if(s[i]==='\x1d'){i++;continue;}
+      var ai=s.substr(i,2);
+      if(FIX[ai]){o[ai]=s.substr(i+2,FIX[ai]);i+=2+FIX[ai];continue;}
+      if(ai==='10'||ai==='21'){var j=s.indexOf('\x1d',i+2);
+        if(j>=0){o[ai]=s.substring(i+2,j);i=j+1;continue;}
+        var rest=s.substring(i+2);
+        if(ai==='10'){var cut=splitLot(rest);o['10']=rest.slice(0,cut);if(cut<rest.length)o['21']=rest.slice(cut+2);}
+        else o['21']=rest;
+        break;}
+      break;}
+  } else if(/^[A-Za-z0-9\-]{6,30}$/.test(s)){o['21']=s;}
+  var r={raw:o.raw,sn:o['21']||'',lot:o['10']||'',gtin:o['01']?('00000000000000'+o['01']).slice(-14):'',exp:''};
+  if(o['17']&&/^\d{6}$/.test(o['17']))r.exp='20'+o['17'];
+  return r;}
+// Lot (10) runs into serial (21) when the scanner drops the separator: pick the split whose serial is a real box.
+function splitLot(rest){var best=-1;for(var p=1;p<rest.length-2;p++){if(rest.substr(p,2)!=='21')continue;var sn=rest.slice(p+2);if(SN[sn]||DCSN[sn])return p;if(best<0&&p===10)best=p;}
+  if(best>0)return best;var q=rest.indexOf('21',1);return q>0?q:rest.length;}
+function expiryOk(x){return x.exp>=today();}
+function monthsLeft(exp){var t=today();return (+exp.slice(0,4)-+t.slice(0,4))*12+(+exp.slice(4,6)-+t.slice(4,6));}
+
+// ---------- scanning rules ----------
+function bad(t,d){return {ok:false,t:t,d:d};}
+function good(t,d,w){return {ok:true,t:t,d:d,w:w};}
+// Candidates for a scanned box: in FGSLG stock, lot and GTIN agreeing with the label.
+function candidates(p){
+  var c=(SN[p.sn]||[]).slice();
+  if(p.lot&&c.length){var c2=c.filter(function(x){return x.lot===p.lot;});if(!c2.length)return {err:bad('Lot doesn’t match SAP','Label lot '+p.lot+', but SAP has lot '+c[0].lot+' for box '+p.sn+'. Set this box aside and check it.')};c=c2;}
+  if(p.gtin&&gtinItem(p.gtin)&&c.length){var gi=gtinItem(p.gtin),c3=c.filter(function(x){return x.i===gi;});if(!c3.length)return {err:bad('Label doesn’t match SAP','The label GTIN is for '+iname(gi)+', but SAP has box '+p.sn+' as '+iname(c[0].i)+'.')};c=c3;}
+  return {c:c};}
+function notInStock(p){var w=whereIs(p.sn);if(w)return bad('Box already used','Box '+p.sn+' is already on '+w+'.');
+  return bad('Not in stock in SAP','Box '+p.sn+(p.lot?' (lot '+p.lot+')':'')+' isn’t in stock in warehouse '+D.whs+'. It may already be shipped, or still be in QC or packing.');}
+function addToOrder(o,raw){
+  var p=parseCode(raw);
+  if(!p.sn)return bad('No serial number in this code','Scan the 2D code on the box label, or type the serial number (SN).');
+  if(scansOf(o.e).some(function(x){return x.sn===p.sn;}))return bad('Already scanned','Box '+p.sn+' is already on this DC.');
+  var w=whereIs(p.sn,o.e);if(w)return bad('Box already used','Box '+p.sn+' is already on '+w+'.');
+  var r=candidates(p);if(r.err)return r.err;var c=r.c;
+  if(!c.length)return notInStock(p);
+  var on=c.filter(function(x){return o.lines.some(function(l){return l[1]===x.i;});});
+  if(!on.length)return bad('Not on this order',iname(c[0].i)+' ('+c[0].i+') isn’t on SO '+o.n+'.');
+  var pick=null,line=null;
+  on.forEach(function(x){if(line)return;var l=o.lines.find(function(l){return l[1]===x.i&&leftOf(o,l)>0;});if(l){pick=x;line=l;}});
+  if(!line){var it=on[0].i,tot=0;o.lines.forEach(function(l){if(l[1]===it)tot+=openOf(o,l);});return bad('Enough of this size','All '+tot+' of '+iname(it)+' for this order are already scanned.');}
+  if(!expiryOk(pick))return bad('Expired','Box '+p.sn+' expired on '+fd(pick.exp)+'. Don’t ship it.');
+  if(p.exp&&p.exp.slice(6)!=='00'&&p.exp!==pick.exp)return bad('Expiry doesn’t match SAP','Label says '+fd(p.exp)+', SAP says '+fd(pick.exp)+'. Set this box aside and check it.');
+  if(p.gtin&&!gtinItem(p.gtin))S.gtin[p.gtin]=pick.i;
+  scansOf(o.e).push({sn:p.sn,lot:pick.lot,exp:pick.exp,i:pick.i,ln:line[0],t:Date.now()});
+  var ml=monthsLeft(pick.exp);
+  return good(iname(pick.i),'Box '+p.sn+' · lot '+pick.lot+' · '+scannedOn(o.e,line[0])+' of '+openOf(o,line)+' for this size',ml<6?'Short expiry: '+fd(pick.exp):'');}
+function checkOnDc(v,raw){
+  var p=parseCode(raw);
+  if(!p.sn)return bad('No serial number in this code','Scan the 2D code on the box label, or type the serial number (SN).');
+  var l=v.lines.find(function(l){return l.sn.indexOf(p.sn)>=0;});
+  if(!l){var w=whereIs(p.sn);return bad('Not on this DC','Box '+p.sn+(w?' is on '+w+'.':' isn’t on DC '+v.n+'.'));}
+  var ck=S.checks[v.k]||(S.checks[v.k]={});
+  if(ck[p.sn])return bad('Already checked','Box '+p.sn+' is already checked.');
+  ck[p.sn]=1;var n=Object.keys(ck).length;
+  return good(iname(l.i),'Box '+p.sn+' checked · '+n+' of '+dcBoxes(v)+' boxes');}
+// Scan from the home screen: find where the box goes.
+function findFor(raw){
+  var p=parseCode(raw);
+  if(!p.sn)return bad('No serial number in this code','Scan the 2D code on the box label, or type the serial number (SN).');
+  if(S.tab==='inv'){
+    var hit=openDcs().find(function(v){return v.lines.some(function(l){return l.sn.indexOf(p.sn)>=0;});});
+    if(!hit)return bad('Not on an open DC','Box '+p.sn+' isn’t on any open DC waiting for an invoice.');
+    S.dk=hit.k;go('dc');return handle(raw);}
+  var w=whereIs(p.sn);if(w)return bad('Box already used','Box '+p.sn+' is already on '+w+'.');
+  var r=candidates(p);if(r.err)return r.err;if(!r.c.length)return notInStock(p);
+  var items=r.c.map(function(x){return x.i;});
+  var os=D.orders.filter(function(o){return o.lines.some(function(l){return items.indexOf(l[1])>=0&&leftOf(o,l)>0;});});
+  if(!os.length)return bad('No open order needs this box',iname(r.c[0].i)+' isn’t open on any domestic order.');
+  if(os.length===1){S.oe=os[0].e;go('order');return handle(raw);}
+  S.sheet={k:'pick',raw:raw,item:r.c[0].i,orders:os.map(function(o){return o.e;})};camClose();render();
+  return good(iname(r.c[0].i),os.length+' orders need this size. Pick one.');}
+function handle(raw){
+  var res;
+  if(S.screen==='order')res=addToOrder(order(S.oe),raw);
+  else if(S.screen==='dc')res=checkOnDc(dcView(S.dk),raw);
+  else res=findFor(raw);
+  S.flash=res;save();render();return res;}
+
+// ---------- SAP requests (what the app sends once it has a Service Layer connection) ----------
+function dcPayload(p){return {CardCode:p.c,DocDate:p.d,Series:D.dcSeries[1],Comments:'Scanned in Sales Support app by '+p.by+' · ref '+p.k,
+  DocumentLines:p.lines.map(function(l){return {BaseType:17,BaseEntry:p.soE,BaseLine:l.ln,ItemCode:l.i,Quantity:l.sn.length,WarehouseCode:D.whs,SerialNumbers:l.sn.map(function(x){return {InternalSerialNumber:x.sn,BatchID:x.lot,Quantity:1};})};})};}
+function invPayload(p){var v=dcView(p.base);return {CardCode:p.c,DocDate:p.d,Series:D.invSeries[1],Comments:'Invoice from DC '+v.n+' · Sales Support app · '+p.by,
+  DocumentLines:v.lines.map(function(l){return {BaseType:15,BaseEntry:v.sap?+v.k.slice(1):'(DocEntry of DC '+v.n+' once in SAP)',BaseLine:l.ln,Quantity:l.q};})};}
+
+// ---------- state ----------
+function save(){store('state',{user:S.user,scans:S.scans,posted:S.posted,checks:S.checks,gtin:S.gtin,seq:S.seq});}
+function load(){var x=store('state')||{};S={screen:x.user?'home':'login',tab:'so',q:'',user:x.user||null,scans:x.scans||{},posted:x.posted||[],checks:x.checks||{},gtin:x.gtin||{},seq:x.seq||0,flash:null,sheet:null};}
+function go(s){S.screen=s;S.flash=null;S.sheet=null;S.top=0;render();}
+var toastT;function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(function(){S.toast='';render();},2600);}
+function userName(){var u=(D.staff||[]).find(function(x){return x[0]===S.user;});return u?u[1]:S.user;}
+
+// ---------- screens ----------
+var V={};
+function hdr(title,sub,back){return '<header class="shdr"><div class="hdr-row" style="justify-content:space-between">'+(back?'<button class="back" data-act="back" aria-label="Back">'+ic('back',22)+'</button>':'')+'<span class="hdr-row" style="flex:1;min-width:0">'+(title?'<span class="col"><span class="h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(title)+'</span>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</span>':'<span class="brand">Relisys</span><span class="sbadge">Sales Support</span>')+'</span>'+(back?'':'<button class="sbtn" data-act="signout">Sign out</button>')+'</div>'+(back?'':'<span class="sub">Signed in with SAP · '+esc(userName())+'</span>')+'</header>';}
+function flashHtml(){var f=S.flash;if(!f)return '';return '<div class="flash '+(f.ok?(f.w?'warn':'ok'):'bad')+'" role="status">'+ic(f.ok?'check':'warn',20)+'<span class="col"><span class="t">'+esc(f.t)+'</span><span>'+esc(f.d)+'</span>'+(f.w?'<span class="b">'+esc(f.w)+'</span>':'')+'</span></div>';}
+function entry(ph){return '<div class="entry"><input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(ph)+'" aria-label="Box code or serial number"><button class="btn sm dark" data-act="enter">Add</button></div>';}
+
+V.login=function(){
+  var h='<div class="main" style="padding:28px 22px;gap:14px"><div class="col" style="flex:none;gap:8px;margin:12px 0"><span class="hdr-row"><span class="brand" style="font-size:32px;color:var(--brand)">Relisys</span><span class="sbadge">Sales Support</span></span><span class="h1">Sign in with SAP</span><span style="font-size:15px;color:var(--muted);line-height:1.5">Scan boxes to make DCs and invoices: from a Sales Order or from a DC.</span></div>';
+  h+='<label for="su" class="sb">SAP username</label><input id="su" class="field" autocomplete="username" placeholder="e.g. manager" value="'+esc(S.su||'')+'"><label for="sp" class="sb">SAP password</label><input id="sp" class="field" type="password" autocomplete="current-password" placeholder="Password">'+(S.lerr?'<div class="err">'+esc(S.lerr)+'</div>':'')+'<button class="btn" data-act="signin">Sign in</button>';
+  h+='<div class="note" style="flex-direction:column;gap:8px"><span class="sb" style="color:var(--ink)">Demo: pick a SAP user</span><span>In this demo SAP doesn’t check the password.</span><select id="upick" class="field" style="font-size:14px">'+D.staff.map(function(u){return '<option value="'+esc(u[0])+'">'+esc(u[1])+' ('+esc(u[0])+')</option>';}).join('')+'</select><button class="btn ghost sm" data-act="upick">Use this SAP user</button></div></div>';
+  return h;};
+
+function soRow(o){var open=orderOpen(o),sc=scansOf(o.e).length;
+  return '<button class="srow" data-order="'+o.e+'"><span class="col"><span class="b" style="font-size:15px">'+esc(o.cn)+'</span><span class="sub">SO '+esc(o.n)+' · '+fd(o.d)+' · '+o.lines.length+' sizes</span>'+(o.ship&&o.ship.replace(/\W/g,'').toLowerCase()!==o.cn.replace(/\W/g,'').toLowerCase()?'<span class="tiny">Ship to '+esc(o.ship)+'</span>':'')+'</span><span class="col" style="flex:none;align-items:flex-end;gap:4px"><span class="b num">'+open+' boxes</span>'+(sc?'<span class="pill p-blue">'+sc+' scanned</span>':'')+'</span>'+ic('next',18,'#9CA3AF')+'</button>';}
+function dcRow(v){var ck=Object.keys(S.checks[v.k]||{}).length;
+  return '<button class="srow" data-dc="'+esc(v.k)+'"><span class="col"><span class="b" style="font-size:15px">'+esc(v.cn)+'</span><span class="sub">DC '+esc(v.n)+' · '+fd(v.d)+(v.so?' · SO '+esc(v.so):'')+'</span>'+(v.sap?'':'<span class="pill p-warn" style="align-self:flex-start;margin-top:4px">Made here · waiting for SAP</span>')+'</span><span class="col" style="flex:none;align-items:flex-end;gap:4px"><span class="b num">'+dcBoxes(v)+' boxes</span>'+(ck?'<span class="pill p-ok">'+ck+' checked</span>':'')+'</span>'+ic('next',18,'#9CA3AF')+'</button>';}
+function match(q,s){return !q||s.toLowerCase().indexOf(q)>=0;}
+function homeList(){var q=(S.q||'').trim().toLowerCase(),h='';
+  if(S.tab==='so'){var L=D.orders.filter(function(o){return orderOpen(o)>0&&match(q,o.cn+' '+o.n+' '+o.c+' '+o.ship);}).sort(function(a,b){return scansOf(b.e).length-scansOf(a.e).length||(a.d<b.d?1:-1);});
+    h+='<div class="sub" style="padding:2px 2px 0">'+L.length+' open orders · newest first</div>'+(L.map(soRow).join('')||'<div class="empty">No open orders match.</div>');}
+  else if(S.tab==='inv'){var V2=openDcs().filter(function(v){return match(q,v.cn+' '+v.n+' '+v.so+' '+v.c);}).sort(function(a,b){return (a.sap-b.sap)||(a.d<b.d?1:-1);});
+    h+='<div class="sub" style="padding:2px 2px 0">'+V2.length+' DCs waiting for an invoice</div>'+(V2.map(dcRow).join('')||'<div class="empty">No open DCs match.</div>');}
+  else{var P=S.posted.slice().reverse();h+=P.length?P.map(function(p){return '<button class="srow" data-posted="'+esc(p.k)+'"><span style="width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+ic('doc',18)+'</span><span class="col"><span class="b">'+(p.type==='dc'?'DC':'Invoice')+' · '+esc(p.cn)+'</span><span class="sub">'+esc(p.k)+' · '+(p.type==='dc'?'SO '+esc(p.so):'from DC '+esc(dcView(p.base)?dcView(p.base).n:''))+' · '+p.boxes+' boxes</span></span><span class="pill p-warn">Waiting for SAP</span></button>';}).join(''):'<div class="empty">DCs and invoices you make here show up in this list.</div>';}
+  return h;}
+V.home=function(){
+  var nDc=openDcs().length;
+  var h=hdr()+'<div style="background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0"><div class="seg" role="tablist"><button role="tab" class="'+(S.tab==='so'?'on':'')+'" data-tab="so">Make DC</button><button role="tab" class="'+(S.tab==='inv'?'on':'')+'" data-tab="inv">Invoice ('+nDc+')</button><button role="tab" class="'+(S.tab==='done'?'on':'')+'" data-tab="done">Made here ('+S.posted.length+')</button></div>';
+  if(S.tab!=='done')h+='<button class="btn" data-act="cam">'+ic('scan',22)+(S.tab==='so'?'Scan a box to find its order':'Scan a box to find its DC')+'</button><label class="search">'+ic('search',18,'#4B5563')+'<input id="q" type="search" placeholder="'+(S.tab==='so'?'Search customer or SO number':'Search customer, DC or SO number')+'" value="'+esc(S.q)+'" autocomplete="off" aria-label="Search"></label>';
+  h+='</div><main class="main">'+flashHtml()+'<div id="hl" class="col" style="gap:8px;flex:none">'+homeList()+'</div>';
+  if(S.tab!=='done')h+='<div class="col" style="gap:8px;flex:none;margin-top:6px">'+entry('Or type a serial number / label code')+'<button class="demob" data-act="sample">Demo: try the Pearl NC label from the photo</button></div>';
+  h+='<span class="tiny" style="text-align:center;padding:6px 0">Live from SAP (RMDL_LIVE) on '+fd(D.asOf)+' · domestic orders from '+esc(D.whs)+'</span></main>';
+  if(S.sheet&&S.sheet.k==='pick'){var sh=S.sheet;h+='<div class="sheet" data-act="closesheet"><div data-stop="1" role="dialog" aria-label="Pick an order"><span class="h2">Which order is this box for?</span><span class="sub">'+esc(iname(sh.item))+' is open on '+sh.orders.length+' orders. Oldest first.</span>'+sh.orders.map(order).sort(function(a,b){return a.d<b.d?-1:1;}).map(function(o){var l=o.lines.filter(function(l){return l[1]===sh.item;}),left=0;l.forEach(function(x){left+=leftOf(o,x);});return '<button class="srow" data-pickorder="'+o.e+'"><span class="col"><span class="b">'+esc(o.cn)+'</span><span class="sub">SO '+esc(o.n)+' · '+fd(o.d)+'</span></span><span class="b num">'+left+' needed</span></button>';}).join('')+'<button class="btn ghost" data-act="closesheet">Cancel</button></div></div>';}
+  return h;};
+
+V.order=function(){
+  var o=order(S.oe);if(!o){S.screen='home';return V.home();}
+  var tot=0,sc=scansOf(o.e).length;o.lines.forEach(function(l){tot+=openOf(o,l);});
+  var h=hdr(o.cn,'SO '+o.n+' · '+fd(o.d),true)+'<main class="main">';
+  h+='<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><span class="b num" style="font-size:16px">'+sc+' of '+tot+' boxes scanned</span>'+(sc&&sc===tot?'<span class="pill p-ok">Complete</span>':sc?'<span class="pill p-blue">Partial DC</span>':'')+'</div><div class="bar'+(sc&&sc===tot?' done':'')+'"><i style="width:'+(tot?Math.round(sc*100/tot):0)+'%"></i></div><span class="sub">DC '+esc(D.dcSeries[0])+' · warehouse '+esc(D.whs)+(o.ship&&o.ship.replace(/\W/g,'').toLowerCase()!==o.cn.replace(/\W/g,'').toLowerCase()?' · ship to '+esc(o.ship):'')+'</span></section>';
+  h+=flashHtml()+entry('Type serial number or scan with a handheld scanner');
+  var L=o.lines.filter(function(l){return openOf(o,l)>0;}).sort(function(a,b){return (leftOf(o,a)===0)-(leftOf(o,b)===0)||a[0]-b[0];});
+  h+='<section class="card" style="overflow:hidden">'+L.map(function(l){var op=openOf(o,l),s=scannedOn(o.e,l[0]),bx=scansOf(o.e).filter(function(x){return x.ln===l[0];});
+    return '<div class="ln'+(s===op?' full':'')+'"><div class="row" style="gap:10px"><span class="col"><span class="sb">'+esc(iname(l[1]))+'</span><span class="tiny">'+esc(l[1])+' · line '+(l[0]+1)+'</span></span><span class="b num" style="font-size:15px;color:'+(s===op?'var(--ok)':s?'var(--brand)':'var(--ink)')+'">'+s+' / '+op+'</span></div>'+(bx.length?'<div class="boxes">'+bx.map(function(x){return '<span class="box">'+esc(x.sn)+'<button class="box" style="padding:0;height:22px;background:transparent" data-unscan="'+esc(x.sn)+'" aria-label="Remove box '+esc(x.sn)+'"><b>'+ic('x',14)+'</b></button></span>';}).join('')+'</div>':'')+'</div>';}).join('')+'</section>';
+  h+='<button class="demob" data-act="demobox">Demo: scan a real in-stock box for this order</button></main>';
+  h+='<div class="foot"><button class="btn ghost" data-act="cam">'+ic('scan',20)+'Scan boxes</button><button class="btn" data-act="review"'+(sc?'':' disabled')+'>Review DC ('+sc+')</button></div>';
+  return h;};
+
+V.review=function(){
+  var o=order(S.oe),bx=scansOf(o.e),lines=o.lines.filter(function(l){return scannedOn(o.e,l[0])>0;});
+  var tot=0;o.lines.forEach(function(l){tot+=openOf(o,l);});
+  var h=hdr('Review DC','SO '+o.n+' · '+o.cn,true)+'<main class="main">';
+  h+='<section class="card pad"><dl class="kv"><dt>Customer</dt><dd>'+esc(o.cn)+' ('+esc(o.c)+')</dd><dt>Copied from</dt><dd>Sales Order '+esc(o.n)+'</dd><dt>DC series</dt><dd>'+esc(D.dcSeries[0])+'</dd><dt>Warehouse</dt><dd>'+esc(D.whs)+'</dd><dt>DC date</dt><dd>'+fd(today())+'</dd><dt>Boxes</dt><dd>'+bx.length+' of '+tot+' open'+(bx.length<tot?' · partial DC, the rest stays open on the order':'')+'</dd></dl></section>';
+  h+='<section class="card" style="overflow:hidden">'+lines.map(function(l){var b=bx.filter(function(x){return x.ln===l[0];});return '<div class="ln"><div class="row"><span class="col"><span class="sb">'+esc(iname(l[1]))+'</span><span class="tiny">'+esc(l[1])+'</span></span><span class="b num">'+b.length+'</span></div><div class="tiny" style="line-height:1.6">'+b.map(function(x){return esc(x.sn)+' · lot '+esc(x.lot)+' · exp '+fd(x.exp);}).join('<br>')+'</div></div>';}).join('')+'</section>';
+  h+='<div class="demo">Demo: this app can read SAP but can’t write to it yet. The DC is saved here with the exact SAP request, ready to send once the Service Layer connection is added.</div></main>';
+  h+='<div class="foot"><button class="btn ghost" data-act="back">Scan more</button><button class="btn" data-act="postdc">Make DC</button></div>';
+  if(S.sheet&&S.sheet.k==='confirmdc')h+='<div class="sheet" data-act="closesheet"><div data-stop="1" role="dialog"><span class="h2">Make DC for '+bx.length+' boxes?</span><span style="line-height:1.5;color:var(--muted)">Delivery challan '+esc(D.dcSeries[0])+' for '+esc(o.cn)+', copied from SO '+esc(o.n)+', '+lines.length+' lines, '+bx.length+' serial numbers from '+esc(D.whs)+'.</span><button class="btn" data-act="confirmdc">Make DC</button><button class="btn ghost" data-act="closesheet">Cancel</button></div></div>';
+  return h;};
+
+V.dc=function(){
+  var v=dcView(S.dk);if(!v){S.screen='home';return V.home();}
+  var ck=S.checks[v.k]||{},n=Object.keys(ck).length,tot=dcBoxes(v);
+  var h=hdr(v.cn,'DC '+v.n+' · '+fd(v.d),true)+'<main class="main">';
+  h+='<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><span class="b num" style="font-size:16px">'+n+' of '+tot+' boxes checked</span>'+(n===tot?'<span class="pill p-ok">All checked</span>':'')+'</div><div class="bar'+(n===tot?' done':'')+'"><i style="width:'+(tot?Math.round(n*100/tot):0)+'%"></i></div><span class="sub">'+(v.so?'From SO '+esc(v.so)+' · ':'')+'invoice series '+esc(D.invSeries[0])+(v.sap?'':' · DC made here, waiting for SAP')+'</span></section>';
+  h+=flashHtml()+entry('Type serial number or scan with a handheld scanner');
+  h+='<section class="card" style="overflow:hidden">'+v.lines.map(function(l){var c=l.sn.filter(function(s){return ck[s];}).length;return '<div class="ln'+(c===l.q&&l.q?' full':'')+'"><div class="row"><span class="col"><span class="sb">'+esc(iname(l.i))+'</span><span class="tiny">'+esc(l.i)+'</span></span><span class="b num">'+c+' / '+l.q+'</span></div>'+(l.sn.length?'<div class="boxes">'+l.sn.map(function(s){return '<span class="box '+(ck[s]?'chk':'todo')+'">'+(ck[s]?ic('check',13)+' ':'')+esc(s)+'</span>';}).join('')+'</div>':'<span class="tiny">No serial numbers on this line in SAP.</span>')+'</div>';}).join('')+'</section>';
+  h+='<button class="demob" data-act="democheck">Demo: scan the next box on this DC</button></main>';
+  h+='<div class="foot"><button class="btn ghost" data-act="cam">'+ic('scan',20)+'Check boxes</button><button class="btn" data-act="postinv">Make invoice</button></div>';
+  if(S.sheet&&S.sheet.k==='confirminv')h+='<div class="sheet" data-act="closesheet"><div data-stop="1" role="dialog"><span class="h2">Make invoice from DC '+esc(v.n)+'?</span><span style="line-height:1.5;color:var(--muted)">A/R invoice '+esc(D.invSeries[0])+' for '+esc(v.cn)+', copied from the DC: '+v.lines.length+' lines, '+tot+' boxes. SAP copies the serial numbers from the DC.</span>'+(n<tot?'<div class="flash warn">'+ic('warn',18)+'<span>'+(tot-n)+' of '+tot+' boxes haven’t been checked by scanning.</span></div>':'')+'<button class="btn" data-act="confirminv">Make invoice</button><button class="btn ghost" data-act="closesheet">Cancel</button></div></div>';
+  return h;};
+
+V.posted=function(){
+  var p=S.posted.find(function(x){return x.k===S.pk;});if(!p){S.screen='home';return V.home();}
+  var isDc=p.type==='dc',pay=isDc?dcPayload(p):invPayload(p),dk='L'+p.k;
+  var h=hdr(isDc?'DC made':'Invoice made',p.cn,true)+'<main class="main" style="gap:12px">';
+  h+='<section class="card pad" style="display:flex;flex-direction:column;gap:10px;align-items:stretch"><span class="big">'+ic('check',34)+'</span><span class="h1" style="text-align:center">'+(isDc?'DC ready for SAP':'Invoice ready for SAP')+'</span><span style="text-align:center;color:var(--muted);line-height:1.5">'+p.boxes+' boxes · '+(isDc?'copied from SO '+esc(p.so):'copied from DC '+esc(dcView(p.base).n))+'</span><dl class="kv"><dt>App reference</dt><dd>'+esc(p.k)+'</dd><dt>SAP series</dt><dd>'+esc(isDc?D.dcSeries[0]:D.invSeries[0])+'</dd><dt>Made by</dt><dd>'+esc(p.byName)+' · '+new Date(p.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</dd><dt>Status</dt><dd><span class="pill p-warn">Waiting for SAP</span></dd></dl></section>';
+  h+='<div class="demo">Demo: not sent to SAP yet. This is the exact request the app will send to the SAP Service Layer ('+(isDc?'POST /DeliveryNotes':'POST /Invoices')+') once that connection is added.</div>';
+  h+='<details class="card pad"><summary>SAP request</summary><pre class="code">'+esc(JSON.stringify(pay,null,2))+'</pre></details></main>';
+  h+='<div class="foot">'+(isDc&&!invoiced(dk)?'<button class="btn ghost" data-act="home">Done</button><button class="btn" data-dc="'+esc(dk)+'">Make invoice</button>':'<button class="btn" data-act="home">Done</button>')+'</div>';
+  return h;};
+
+// ---------- render & events ----------
+var app=document.getElementById('app');
+function render(){
+  if(!S.user&&S.screen!=='login')S.screen='login';
+  var m=app.querySelector('.main'),keep=m&&S._last===S.screen?m.scrollTop:0;
+  var a=document.activeElement,fid=a&&a.id&&(a.id==='q'||a.id==='code')?a.id:null,sel=fid?a.selectionStart:0,val=fid==='code'?a.value:null;
+  app.innerHTML=(V[S.screen]||V.home)()+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'');
+  var m2=app.querySelector('.main');if(m2)m2.scrollTop=S.top===0?0:keep;S.top=null;S._last=S.screen;
+  if(fid){var e=document.getElementById(fid);if(e){if(val!=null&&!S._clear)e.value=val;e.focus();try{e.setSelectionRange(sel,sel);}catch(x){}}}S._clear=false;
+}
+function signIn(code){S.user=code;S.lerr='';S.scans=S.scans||{};save();go('home');}
+function newRef(){S.seq=(S.seq||0)+1;return 'SS-'+('000'+S.seq).slice(-4);}
+function submitEntry(){var e=document.getElementById('code');if(!e||!e.value.trim())return;var v=e.value;S._clear=true;e.value='';var r=handle(v);beep(r.ok);var e2=document.getElementById('code');if(e2&&S.screen!=='home')e2.focus();}
+// Demo helpers: build a real label code (GS1, with GS separators) for a box SAP has in stock.
+function gs1For(sn,x){var g=Object.keys(D.gtin).find(function(k){return D.gtin[k]===x.i;});return (g?'01'+g:'')+'17'+x.exp.slice(2)+'10'+x.lot+'\x1d21'+sn;}
+function demoBox(o){
+  for(var i=0;i<o.lines.length;i++){var l=o.lines[i];if(leftOf(o,l)<=0)continue;
+    for(var sn in SN){var x=SN[sn].find(function(c){return c.i===l[1];});if(!x||!expiryOk(x)||whereIs(sn,o.e)||scansOf(o.e).some(function(s){return s.sn===sn;}))continue;return gs1For(sn,x);}}
+  return null;}
+function act(a,el){
+  if(a==='back'){var to={order:'home',review:'order',dc:'home',posted:'home'}[S.screen]||'home';go(to);return;}
+  if(a==='home'){S.tab=S.screen==='posted'&&S.posted.length?'done':S.tab;go('home');return;}
+  if(a==='signin'){var un=(document.getElementById('su')||{}).value||'';un=un.trim();var u=D.staff.find(function(x){return x[0].toLowerCase()===un.toLowerCase();});S.su=un;
+    if(!un){S.lerr='Enter your SAP username.';render();return;}if(!u){S.lerr='No active SAP user “'+un+'”. Check the spelling, or ask your SAP administrator.';render();return;}signIn(u[0]);return;}
+  if(a==='upick'){signIn(document.getElementById('upick').value);return;}
+  if(a==='signout'){S.user=null;save();go('login');return;}
+  if(a==='cam'){camOpen();return;}
+  if(a==='enter'){submitEntry();return;}
+  if(a==='sample'){S.tab='so';var r=handle('010890736207337117280514105023173047\x1d21275150230525038');beep(r.ok);return;}
+  if(a==='demobox'){var c=demoBox(order(S.oe));if(!c){toast('No more boxes in stock for this order.');return;}beep(handle(c).ok);return;}
+  if(a==='democheck'){var v=dcView(S.dk),ck=S.checks[v.k]||{},nx=null;v.lines.forEach(function(l){l.sn.forEach(function(s){if(!nx&&!ck[s])nx=s;});});if(!nx){toast('All boxes on this DC are checked.');return;}beep(handle(nx).ok);return;}
+  if(a==='review'){S.flash=null;go('review');return;}
+  if(a==='postdc'){S.sheet={k:'confirmdc'};render();return;}
+  if(a==='confirmdc'){var o=order(S.oe),bx=scansOf(o.e),by={};bx.forEach(function(x){(by[x.ln]=by[x.ln]||[]).push({sn:x.sn,lot:x.lot,exp:x.exp});});
+    var p={k:newRef(),type:'dc',soE:o.e,so:o.n,c:o.c,cn:o.cn,d:isoToday(),by:S.user,byName:userName(),at:Date.now(),boxes:bx.length,
+      lines:o.lines.filter(function(l){return by[l[0]];}).map(function(l){return {ln:l[0],i:l[1],sn:by[l[0]]};})};
+    S.posted.push(p);delete S.scans[o.e];S.pk=p.k;save();go('posted');return;}
+  if(a==='postinv'){S.sheet={k:'confirminv'};render();return;}
+  if(a==='confirminv'){var v2=dcView(S.dk),p2={k:newRef(),type:'inv',base:v2.k,c:v2.c,cn:v2.cn,d:isoToday(),by:S.user,byName:userName(),at:Date.now(),boxes:dcBoxes(v2)};
+    S.posted.push(p2);S.pk=p2.k;save();go('posted');return;}
+  if(a==='closesheet'){S.sheet=null;render();return;}
+}
+document.addEventListener('click',function(ev){
+  var c=ev.target.closest('[data-cam]');if(c){camAct(c.dataset.cam);return;}
+  var t=ev.target.closest('[data-act],[data-tab],[data-order],[data-dc],[data-posted],[data-unscan],[data-pickorder],[data-stop]');
+  if(!t||t.disabled||!app.contains(t))return;var d=t.dataset;
+  if(d.stop&&!d.act)return;
+  if(d.unscan){var L=scansOf(S.oe);S.scans[S.oe]=L.filter(function(x){return x.sn!==d.unscan;});S.flash={ok:true,w:'',t:'Box removed',d:'Box '+d.unscan+' is off this DC.'};save();render();return;}
+  if(d.tab){S.tab=d.tab;S.flash=null;S.q='';render();return;}
+  if(d.order){S.oe=+d.order;go('order');return;}
+  if(d.dc){S.dk=d.dc;go('dc');return;}
+  if(d.posted){S.pk=d.posted;go('posted');return;}
+  if(d.pickorder){var raw=S.sheet.raw;S.oe=+d.pickorder;go('order');beep(handle(raw).ok);return;}
+  if(d.act){if(d.act==='closesheet'&&ev.target.closest('[data-stop]')&&!ev.target.closest('button'))return;act(d.act,t);}
+});
+document.addEventListener('change',function(ev){if(ev.target.id==='camfile')camPhoto(ev.target.files&&ev.target.files[0]);});
+document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='q'){S.q=t.value;var hl=document.getElementById('hl');if(hl)hl.innerHTML=homeList();}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.id==='code'){ev.preventDefault();submitEntry();}if(ev.key==='Enter'&&(ev.target.id==='sp'||ev.target.id==='su')){act('signin');}if(ev.key==='Escape'){if(!document.getElementById('cam').hidden)camClose();else if(S.sheet){S.sheet=null;render();}}});
+
+// ---------- feedback ----------
+var AC;function beep(ok){try{navigator.vibrate&&navigator.vibrate(ok?60:[90,60,90]);}catch(e){}
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?1320:220;o.type=ok?'sine':'square';g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(ok?.09:.28));}catch(e){}}
+
+// ---------- camera scanner ----------
+// Uses the browser's BarcodeDetector (Android Chrome reads Data Matrix natively); otherwise loads ZXing.
+var CAM={on:false};
+function camEl(){return document.getElementById('cam');}
+function camCtx(){if(S.screen==='order'){var o=order(S.oe);return 'SO '+o.n+' · '+o.cn;}if(S.screen==='dc'){var v=dcView(S.dk);return 'Checking DC '+v.n;}return S.tab==='inv'?'Find the DC for a box':'Find the order for a box';}
+function camCount(){if(S.screen==='order')return scansOf(S.oe).length+' scanned';if(S.screen==='dc')return Object.keys(S.checks[S.dk]||{}).length+' checked';return '';}
+function camOpen(){var el=camEl();el.hidden=false;S.flash=null;
+  el.innerHTML='<video id="camv" playsinline muted autoplay></video><div class="frame" id="camf"></div><div class="top"><span id="camctx"></span><button data-cam="torch" id="camtorch" hidden>Light</button><button class="done" data-cam="close">Done</button></div><input type="file" id="camfile" accept="image/*" capture="environment" hidden><div class="cnt" id="camcnt"></div><div class="msg" id="cammsg" role="status" aria-live="polite"><b>Point at the 2D code on the box</b>Hold steady about 10 cm away.</div><button class="photo" data-cam="photo">Take a photo of the label instead</button>';
+  document.getElementById('camctx').textContent=camCtx();camSetCount();camStart();}
+function camSetCount(){var c=document.getElementById('camcnt');if(!c)return;var t=camCount();c.textContent=t;c.hidden=!t;}
+function camMsg(cls,t,d){var m=document.getElementById('cammsg');if(!m)return;m.className='msg '+(cls||'');m.innerHTML='<b>'+esc(t)+'</b>'+esc(d||'');var f=document.getElementById('camf');if(f){f.className='frame '+(cls||'');clearTimeout(CAM.ft);CAM.ft=setTimeout(function(){f.className='frame';},900);}}
+function loadScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+function camStart(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camMsg('bad','Live camera not available here','Tap “Take a photo of the label”, type the serial number, or use a handheld scanner.');return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
+    if(camEl().hidden){st.getTracks().forEach(function(t){t.stop();});return;}
+    CAM.stream=st;var v=document.getElementById('camv');v.srcObject=st;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+    var tr=st.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.torch)document.getElementById('camtorch').hidden=false;
+    var useNative=('BarcodeDetector' in window)?BarcodeDetector.getSupportedFormats().then(function(f){return f.indexOf('data_matrix')>=0;}).catch(function(){return false;}):Promise.resolve(false);
+    return useNative.then(function(n){
+      if(n){CAM.det=new BarcodeDetector({formats:['data_matrix','qr_code']});return;}
+      return zxReady();
+    }).then(function(){CAM.on=true;camLoop();});
+  }).catch(function(e){camMsg('bad',e&&e.name==='NotAllowedError'?'Camera blocked':'Camera didn’t start','Tap “Take a photo of the label”, type the serial number, or use a handheld scanner.');});}
+function zxReady(){if(CAM.zx)return Promise.resolve();return (window.ZXing?Promise.resolve():loadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js')).then(function(){
+  var h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.DATA_MATRIX,ZXing.BarcodeFormat.QR_CODE]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);CAM.hints=h;CAM.zx=new ZXing.MultiFormatReader();CAM.zx.setHints(h);});}
+// Photo fallback: where the page can't open a live camera (e.g. inside claude.ai), the phone's camera app takes a picture and we decode it.
+function nativeDetect(img){if(!('BarcodeDetector' in window))return Promise.resolve(null);return BarcodeDetector.getSupportedFormats().then(function(f){if(f.indexOf('data_matrix')<0)return null;return new BarcodeDetector({formats:['data_matrix','qr_code']}).detect(img).then(function(r){return r&&r.length?r[0].rawValue:null;});}).catch(function(){return null;});}
+function decodeImg(img){return nativeDetect(img).then(function(v){if(v)return v;return zxReady().then(function(){
+  var W=img.naturalWidth,H=img.naturalHeight,m=Math.min(W,H),crops=[[0,0,W,H]],c=document.createElement('canvas');
+  [.7,.5,.35].forEach(function(f){var sz=m*f;for(var y=0;y<3;y++)for(var x=0;x<3;x++)crops.push([(W-sz)*x/2,(H-sz)*y/2,sz,sz]);});
+  for(var i=0;i<crops.length;i++){var k=crops[i],sc=Math.min(1,900/Math.max(k[2],k[3]));c.width=Math.round(k[2]*sc);c.height=Math.round(k[3]*sc);
+    c.getContext('2d',{willReadFrequently:true}).drawImage(img,k[0],k[1],k[2],k[3],0,0,c.width,c.height);try{return decodeCanvas(c);}catch(e){}}
+  return null;});});}
+function camPhoto(file){if(!file)return;camMsg('','Reading the photo…','');var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){decodeImg(img).then(function(raw){URL.revokeObjectURL(url);if(raw){CAM.last=null;camHit(raw);}else camMsg('bad','No code found in the photo','Fill the photo with the 2D code, keep it sharp, and try again.');}).catch(function(){camMsg('bad','Couldn’t read the photo','Type the serial number instead.');});};
+  img.onerror=function(){camMsg('bad','Couldn’t open the photo','Try again, or type the serial number.');};img.src=url;}
+function decodeCanvas(c){var src=new ZXing.HTMLCanvasElementLuminanceSource(c),bmp=new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src));return CAM.zx.decode(bmp,CAM.hints).getText();}
+function camLoop(){if(!CAM.on)return;var v=document.getElementById('camv');
+  if(!v||v.readyState<2){setTimeout(camLoop,150);return;}
+  if(CAM.det){CAM.det.detect(v).then(function(r){if(r&&r.length)camHit(r[0].rawValue);}).catch(function(){}).then(function(){setTimeout(camLoop,120);});return;}
+  try{var w=v.videoWidth,h=v.videoHeight,s=Math.round(Math.min(w,h)*.75),c=CAM.cv||(CAM.cv=document.createElement('canvas'));c.width=c.height=Math.min(s,720);
+    c.getContext('2d',{willReadFrequently:true}).drawImage(v,(w-s)/2,(h-s)/2,s,s,0,0,c.width,c.height);camHit(decodeCanvas(c));}catch(e){}
+  setTimeout(camLoop,160);}
+function camHit(raw){var now=Date.now();if(raw===CAM.last&&now-CAM.lt<2500)return;CAM.last=raw;CAM.lt=now;
+  var r=handle(raw);beep(r.ok);camMsg(r.ok?(r.w?'':'ok'):'bad',r.t,r.d+(r.w?' · '+r.w:''));camSetCount();
+  if(camEl().hidden)return;var cx=document.getElementById('camctx');if(cx)cx.textContent=camCtx();
+  if(r.ok&&S.screen==='home')camClose();}
+function camAct(a){if(a==='close')camClose();if(a==='photo'){var f=document.getElementById('camfile');if(f){f.value='';f.click();}}if(a==='torch'&&CAM.stream){CAM.torch=!CAM.torch;try{CAM.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:CAM.torch}]});}catch(e){}}}
+function camClose(){CAM.on=false;CAM.det=null;if(CAM.stream){CAM.stream.getTracks().forEach(function(t){t.stop();});CAM.stream=null;}var el=camEl();if(el){el.hidden=true;el.innerHTML='';}CAM.last=null;render();}
+
+function boot(d){D=d;prep();load();render();}
+if(window.SS_DATA)boot(window.SS_DATA);else fetch('data.json').then(function(r){return r.json();}).then(boot).catch(function(){app.innerHTML='<div class="main"><div class="empty">Couldn’t load the SAP data. Run sales-support/build.py.</div></div>';});
+</script>

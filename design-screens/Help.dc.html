@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help and contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F4C9A}a:hover{color:#0B3A76}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <header style="background: #FFFFFF; height: 64px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; flex-shrink: 0">
+    <a href="Account.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: #111827">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </a>
+    <span style="font-size: 17px; font-weight: 700; flex: 1">Help &amp; contact</span>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; font-weight: 600; color: #4B5563">YOUR RELISYS CONTACT</span>
+        <span style="font-size: 16px; font-weight: 700">Relisys sales desk</span>
+        <span style="font-size: 12px; color: #4B5563; line-height: 1.45">Shows your sales representative once one is assigned to your account in SAP.</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <a href="#" style="flex: 1; height: 48px; border-radius: 12px; background: #0F4C9A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none">Call</a>
+        <a href="#" style="flex: 1; height: 48px; border-radius: 12px; background: #FFFFFF; color: #166534; border: 1px solid #86EFAC; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none">WhatsApp</a>
+        <a href="#" style="flex: 1; height: 48px; border-radius: 12px; background: #FFFFFF; color: #0F4C9A; border: 1px solid #0F4C9A; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none">Email</a>
+      </div>
+      <span style="font-size: 12px; color: #4B5563">Monday to Saturday, 9:30 am – 6:30 pm</span>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden">
+      <span style="padding: 14px 16px 10px; font-size: 15px; font-weight: 700">Common questions</span>
+      <sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+        <div style="border-top: 1px solid #F1F2F4">
+          <button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 52px; padding: 10px 16px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #111827; text-align: left; display: flex; align-items: center; gap: 10px; cursor: pointer">
+            <span style="flex: 1">{{f.q}}</span><span aria-hidden="true" style="font-size: 18px; color: #4B5563; width: 16px; text-align: center">{{f.sign}}</span>
+          </button>
+          <sc-if value="{{f.isOpen}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 16px 14px; font-size: 13px; color: #374151; line-height: 1.55">{{f.a}}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+  <nav style="height: 76px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; flex-shrink: 0">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      Products</a>
+    <a href="Favourites.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+      Frequent items</a>
+    <a href="Orders.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12h6M9 16h4"></path></svg>
+      My orders</a>
+    <a href="Account.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-decoration: none; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+      Account</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: 1 };
+  }
+  renderVals() {
+    const F = [
+      ['How do I place an order?', 'Open a product, pick the diameter, set the quantity for each length and add to cart. In the cart choose the ship-to address and tap Place order. You can also reorder a past order or add sizes from Frequent items.'],
+      ['What do the order statuses mean?', 'Placed: Relisys has your order. Under process: Relisys has planned a delivery date. Partly shipped: some sizes have been dispatched on a delivery challan or invoice. Shipped: everything has been dispatched.'],
+      ['Why are prices not shown?', 'Orders are placed without prices. Your agreed prices are applied by Relisys on the invoice.'],
+      ['Can I cancel an order?', 'Yes, while it is still Placed. Once it is under process, contact the Relisys sales desk.'],
+      ['How do I change my login mobile number?', 'Your login number is the one Relisys has on file for your company. Ask the Relisys sales desk to update it.'],
+      ['I can’t find a product', 'Some products may not be offered to your account. Contact the Relisys sales desk if you need one added.']
+    ];
+    const o = this.state.open;
+    return {
+      faqs: F.map((f, i) => ({ q: f[0], a: f[1], isOpen: o === i, open: o === i ? 'true' : 'false', sign: o === i ? '−' : '+', toggle: () => this.setState({ open: o === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
