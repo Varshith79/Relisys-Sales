@@ -282,6 +282,7 @@ function findFor(raw){
     var hit=openDcs().find(function(v){return v.lines.some(function(l){return l.sn.indexOf(p.sn)>=0;});});
     if(!hit)return bad('Not on an open DC','Box '+p.sn+' isn’t on any open DC waiting for an invoice.');
     S.dk=hit.k;go('dc');return handle(raw);}
+  return bad('Open an order first','Pick the Sales Order, tap Scan boxes, then scan. Each box goes on the line for its item.');
   var w=whereIs(p.sn);if(w)return bad('Box already used','Box '+p.sn+' is already on '+w+'.');
   var r=candidates(p);if(r.err)return r.err;if(!r.c.length)return notInStock(p);
   var items=r.c.map(function(x){return x.i;});
@@ -339,7 +340,7 @@ function match(q,s){return !q||s.toLowerCase().indexOf(q)>=0;}
 function homeList(){var q=(S.q||'').trim().toLowerCase(),h='';
   if(S.tab==='so'){var L=D.orders.filter(function(o){return orderOpen(o)>0&&match(q,o.cn+' '+o.n+' '+o.c+' '+o.ship);}).sort(function(a,b){return scansOf(b.e).length-scansOf(a.e).length||(a.d<b.d?1:-1);});
     h+='<div class="sub" style="padding:2px 2px 0">'+L.length+' open orders · newest first</div>'+(L.map(soRow).join('')||'<div class="empty">No open orders match.</div>');}
-  else if(S.tab==='inv'){var V2=openDcs().filter(function(v){return match(q,v.cn+' '+v.n+' '+v.so+' '+v.c);}).sort(function(a,b){return (a.sap-b.sap)||(a.d<b.d?1:-1);});
+  else if(S.tab==='inv'){var qs=(S.q||'').trim(),qu=qs.toUpperCase(),V2=openDcs().filter(function(v){return match(q,v.cn+' '+v.n+' '+v.so+' '+v.c)||(qs.length>=5&&v.lines.some(function(l){return l.sn.indexOf(qs)>=0||l.sn.indexOf(qu)>=0;}));}).sort(function(a,b){return (a.sap-b.sap)||(a.d<b.d?1:-1);});
     h+='<div class="sub" style="padding:2px 2px 0">'+V2.length+' DCs waiting for an invoice</div>'+(V2.map(dcRow).join('')||'<div class="empty">No open DCs match.</div>');}
   else if(S.tab==='new'){
     if(q.length>=2){var hits=(D.custs||[]).filter(function(c){return match(q,c[0]+' '+c[1]);}).slice(0,40);
@@ -402,13 +403,13 @@ function repHeader(){var R=D.report,rg=repRange(),P=repPresets();
   h+='<div class="row" style="gap:6px;overflow-x:auto;scrollbar-width:none">'+P.map(function(p){var on=p[2]===rg.fr&&p[3]===rg.to;return '<button data-rpre="'+p[0]+'" style="flex-shrink:0;height:34px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:600;border:1px solid '+(on?'var(--brand)':'#D1D5DB')+';background:'+(on?'var(--brand)':'#fff')+';color:'+(on?'#fff':'var(--ink)')+'">'+p[1]+'</button>';}).join('')+'</div>';
   return h;}
 V.home=function(){
-  var T={so:['Orders','Open Sales Orders · scan boxes to make a DC or invoice'],inv:['DCs','Open DCs waiting for an invoice'],new:['New invoice','No Sales Order or DC. Pick the customer, then scan the boxes.'],done:['Today','DCs and invoices made in this app · '+fd(isoToday())],rep:['Report',D.report&&D.report.inv?fd(repRange().fr)+' – '+fd(repRange().to):'']}[S.tab]||['',''];
+  var T={so:['Orders','Open Sales Orders · open one, then scan its boxes'],inv:['DCs','Open DCs waiting for an invoice'],new:['New invoice','No Sales Order or DC. Pick the customer, then scan the boxes.'],done:['Today','DCs and invoices made in this app · '+fd(isoToday())],rep:['Report',D.report&&D.report.inv?fd(repRange().fr)+' – '+fd(repRange().to):'']}[S.tab]||['',''];
   var h=hdr()+'<div style="background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px 12px;display:flex;flex-direction:column;gap:10px;flex-shrink:0"><span class="col" style="flex:none"><span class="h1">'+T[0]+'</span><span class="sub">'+esc(T[1])+'</span></span>';
-  if(S.tab==='so'||S.tab==='inv')h+='<button class="btn" data-act="cam">'+ic('scan',22)+(S.tab==='so'?'Scan a box to find its order':'Scan a box to find its DC')+'</button><label class="search">'+ic('search',18,'#4B5563')+'<input id="q" type="search" placeholder="'+(S.tab==='so'?'Search customer or SO number':'Search customer, DC or SO number')+'" value="'+esc(S.q)+'" autocomplete="off" aria-label="Search"></label>';
+  if(S.tab==='so'||S.tab==='inv')h+=(S.tab==='inv'?'<button class="btn" data-act="cam">'+ic('scan',22)+'Scan a box to find its DC</button>':'')+'<label class="search">'+ic('search',18,'#4B5563')+'<input id="q" type="search" placeholder="'+(S.tab==='so'?'Search customer or SO number':'Customer, DC, SO or box serial')+'" value="'+esc(S.q)+'" autocomplete="off" aria-label="Search"></label>';
   if(S.tab==='new')h+='<label class="search">'+ic('search',18,'#4B5563')+'<input id="q" type="search" placeholder="Search customer name or BP code" value="'+esc(S.q)+'" autocomplete="off" aria-label="Search customers"></label>';
   if(S.tab==='rep'&&D.report&&D.report.inv)h+=repHeader();
   h+='</div><main class="main">'+flashHtml()+'<div id="hl" class="col" style="gap:8px;flex:none">'+(S.tab==='done'?todayView():S.tab==='rep'?repView():homeList())+'</div>';
-  if(S.tab==='so'||S.tab==='inv')h+='<div class="col" style="gap:8px;flex:none;margin-top:6px">'+entry('Or type a serial number / label code')+'<button class="demob" data-act="sample">Demo: try the Pearl NC label from the photo</button></div>';
+  if(S.tab==='inv')h+='<div class="col" style="gap:8px;flex:none;margin-top:6px">'+entry('Or type a serial number / label code')+'<button class="demob" data-act="sample">Demo: try the Pearl NC label from the photo</button></div>';
   h+='<span class="tiny" style="text-align:center;padding:6px 0">Live from SAP (RMDL_LIVE) on '+fd(D.asOf)+' · warehouse '+esc(D.whs)+'</span></main>'+nav();
   if(S.sheet&&S.sheet.k==='pick'){var sh=S.sheet;h+='<div class="sheet" data-act="closesheet"><div data-stop="1" role="dialog" aria-label="Pick an order"><span class="h2">Which order is this box for?</span><span class="sub">'+esc(iname(sh.item))+' is open on '+sh.orders.length+' orders. Oldest first.</span>'+sh.orders.map(order).sort(function(a,b){return a.d<b.d?-1:1;}).map(function(o){var l=o.lines.filter(function(l){return l[1]===sh.item;}),left=0;l.forEach(function(x){left+=leftOf(o,x);});return '<button class="srow" data-pickorder="'+o.e+'"><span class="col"><span class="b">'+esc(o.cn)+'</span><span class="sub">SO '+esc(o.n)+' · '+fd(o.d)+'</span></span><span class="b num">'+left+' needed</span></button>';}).join('')+'<button class="btn ghost" data-act="closesheet">Cancel</button></div></div>';}
   return h;};

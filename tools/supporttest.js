@@ -38,9 +38,10 @@ must(p.gtin === '08907362073371' && p.exp === '20280514' && p.lot === '502317304
 p = parseCode('275150230525038');
 must(p.sn === '275150230525038' && !p.lot, 'serial number alone accepted');
 
-// Sample label from the photo: real box, already shipped → not in stock
-click({ act: 'sample' }); show('sample label');
-must(/Not in stock/.test(text()), 'photo label is refused as not in FGSLG stock');
+// Orders tab: no scan-to-find; boxes are only scanned inside an order
+must(!/Scan a box to find its order/.test(text()) && !/type a serial number/.test(text()), 'Orders tab has no scan-to-find and no serial entry');
+must(/Open an order first/.test(findFor('275150230525038').t), 'a scan from the Orders list asks to open an order first');
+S.flash = null;
 
 // Open an order and scan real boxes
 const o = D.orders.find(x => x.lines.some(l => Object.keys(SN).some(sn => SN[sn].some(c => c.i === l[1] && c.exp >= today()))) && x.lines.length > 2);
